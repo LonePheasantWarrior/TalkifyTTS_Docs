@@ -25,25 +25,16 @@ jobs:
           node-version: 22
           cache: npm
 
-      # 项目页部署在 /<repo>/ 子路径下；用户/组织页 <owner>.github.io 则不带前缀
-      - name: Compute base path
-        id: base
-        run: |
-          REPO="${GITHUB_REPOSITORY#*/}"
-          OWNER="${GITHUB_REPOSITORY%/*}"
-          if [ "$REPO" = "${OWNER}.github.io" ]; then
-            echo "path=" >> "$GITHUB_OUTPUT"
-          else
-            echo "path=/${REPO}" >> "$GITHUB_OUTPUT"
-          fi
+      # 读取 Pages 站点配置：绑定了自定义域名时 base_path 为空，项目页时为 /<repo>
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
 
       - run: npm ci
 
       - run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.path }}
-
-      - uses: actions/configure-pages@v5
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

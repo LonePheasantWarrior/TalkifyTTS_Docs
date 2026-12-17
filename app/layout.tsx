@@ -3,6 +3,7 @@ import './global.css';
 import { Provider } from '@/components/provider';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://talkify.private-cloud.site'),
   title: {
     default: 'Talkify 用户手册 · 把大模型声音装进你的阅读软件',
     template: '%s · Talkify 用户手册',
