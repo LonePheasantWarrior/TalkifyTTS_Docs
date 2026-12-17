@@ -2,7 +2,7 @@
 
 Talkify 的官方用户手册，基于 [Fumadocs](https://fumadocs.dev)（Next.js 静态导出）构建，发布在 GitHub Pages。
 
-- 在线地址：`https://<owner>.github.io/<repo>/`（部署成功后替换为实际地址）
+- 在线地址：`https://talkify.private-cloud.site`
 - 内容源：`content/docs/`（MDX + `meta.json` 控制侧栏顺序）
 - 首页：`app/(home)/page.tsx`，文档布局：`app/docs/`
 
@@ -31,13 +31,14 @@ NEXT_PUBLIC_BASE_PATH=/TalkifyTTS npm run build
 
 ## 发布到 GitHub Pages
 
-仓库已内置 `.github/workflows/deploy-pages.yml`：
+仓库已内置 `.github/workflows/deploy-pages.yml`，站点发布在自定义域名 `https://talkify.private-cloud.site`（域名根目录，不带子路径前缀；`public/CNAME` 指定域名）：
 
-1. 把本工程推送到 GitHub 仓库（例如 `TalkifyTTS_Docs`，或 Talkify 主仓库的独立分支/目录）。
+1. 在腾讯云 DNSPod 为 `private-cloud.site` 添加记录：主机记录 `talkify`，类型 `CNAME`，记录值 `lonepheasantwarrior.github.io`。
 2. 打开仓库 **Settings → Pages → Build and deployment**，把 Source 设为 **GitHub Actions**。
-3. 推送到 `main` 即自动构建并发布。工作流会根据仓库名自动计算 `NEXT_PUBLIC_BASE_PATH`：
-   - 仓库名为 `<owner>.github.io` 时前缀为空；
-   - 其他仓库名部署在 `/<repo>/` 子路径下。
+3. 在 **Settings → Pages → Custom domain** 填入 `talkify.private-cloud.site` 并保存（若 DNS 已生效通常无需手动填写，`public/CNAME` 会在部署时生效）；证书签发后勾选 **Enforce HTTPS**。
+4. 推送到 `main` 即自动构建并发布。
+
+本地以子路径方式预览项目页时仍可手动设置 `NEXT_PUBLIC_BASE_PATH=/TalkifyTTS_Docs npm run build`。
 
 封面与截图资源位于 `public/screenshots/`，页面中的 `<Shot>` 组件会自动带上部署前缀。
 
