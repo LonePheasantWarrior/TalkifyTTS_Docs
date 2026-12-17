@@ -1,0 +1,92 @@
+---
+title: 常见问题
+description: 关于安装、配置、朗读与隐私的高频疑问。
+---
+
+## 安装与系统
+
+<Accordions>
+  <Accordion title="Talkify 收费吗？">
+    Talkify 本身以 MIT 协议开源，免费使用。云端供应商由各自平台按量计费；Azure 免 Key 音色和本地离线模型不会产生 Talkify 侧的费用，本地模型零调用费。应用内没有广告，也不需要注册账号。
+  </Accordion>
+  <Accordion title="支持哪些 Android 版本？">
+    Android 7.0（API 24）及以上。绝大多数手机选择 `arm64-v8a` 安装包；32 位旧机选 `armeabi-v7a`，模拟器选 `x86_64`，拿不准选 `universal`。详见[下载与安装](/docs/start/install)。
+  </Accordion>
+  <Accordion title="为什么系统里找不到 Talkify 这个朗读引擎？">
+    先打开 Talkify 完成「设为默认引擎」。也可以手动进入系统设置 → 无障碍 / 辅助功能 → 文字转语音输出 → 首选引擎 → Talkify。部分品牌手机的菜单名称略有不同，可以搜索「文字转语音」。
+  </Accordion>
+  <Accordion title="我的朗读内容会被上传吗？">
+    Talkify 本身不会上传你的朗读文本。使用云端音色时，文本会发送给你选择的供应商用于合成；使用本地模型时完全离线。沉浸式朗读的角色名、别名和原文不会进入日志、通知、遥测或云备份。
+  </Accordion>
+  <Accordion title="匿名统计收集什么？可以关闭吗？">
+    匿名统计只用于了解功能使用与合成质量，包含大致 IP 归属地区、设备与版本、功能操作、供应商与耗时，以及不含消息内容的崩溃摘要；**不收集**朗读文本、API Key、自定义模型或音色原始 ID、设备标识符。可以在关于页关闭「匿名使用统计」，关闭后立即停止新的上报。
+  </Accordion>
+</Accordions>
+
+## 供应商与费用
+
+<Accordions>
+  <Accordion title="哪家供应商最好用？">
+    没有唯一答案，按需求选：不想配置选 Azure；想离线免费选本地模型；中文小说可以试火山引擎、阿里云百炼、腾讯云或 MiniMax；需要风格演绎选 OpenAI、Google Gemini 或小米 MiMo。详见[供应商总览](/docs/providers)。
+  </Accordion>
+  <Accordion title="「默认模型」和「模型 ID」是什么关系？">
+    每个供应商有一个默认模型（如 `gpt-4o-mini-tts`）。高级设置里的「模型 ID」留空时使用默认模型，填写后使用你指定的模型。
+  </Accordion>
+  <Accordion title="自定义 API 地址为什么保存失败？">
+    自定义地址必须使用 HTTPS（Azure 为 WSS），HTTP 明文地址会被拒绝。OpenAI 需填写包含 `/audio/speech` 的完整端点；Google 的地址语义随接口规范变化，详见[Google Gemini](/docs/providers/google)。
+  </Accordion>
+  <Accordion title="API Key 保存在哪里？换机后会同步吗？">
+    凭据只保存在本机应用私有存储中，不会上传，也不会随账号同步。换机后需要重新填写。
+  </Accordion>
+  <Accordion title="第三方 OpenAI 兼容端点播放有噪声？">
+    多数是端点忽略了 `response_format=pcm`，返回了 MP3 或 WAV。请换用支持 PCM 输出的端点，或直接使用官方地址。
+  </Accordion>
+</Accordions>
+
+## 朗读效果
+
+<Accordions>
+  <Accordion title="可以在任意 App 里使用吗？">
+    任何调用 Android 系统 TTS 的应用都可以，例如开源阅读（Legado）、Google Play 图书、浏览器朗读等。自带独立朗读引擎、不调用系统 TTS 的应用不受影响。
+  </Accordion>
+  <Accordion title="语速和音调怎么调？">
+    语速由阅读软件的系统 TTS 设置决定。Talkify 会把系统语速映射给供应商；对于 Google Gemini、OpenAI 等，语速明显偏快或偏慢时应用会自动附加语速提示，不需要在风格指令里重复描述。
+  </Accordion>
+  <Accordion title="为什么朗读会中途停止？">
+    常见原因是系统电池优化限制了后台联网，或通知被清理导致前台服务被回收。请授予通知权限、允许 Talkify 忽略电池优化，并在朗读时保留通知栏的「Talkify 正在朗读」。
+  </Accordion>
+  <Accordion title="切换供应商后阅读软件还是旧声音？">
+    回到 Talkify 确认配置已保存；然后在阅读软件里重新选择 Talkify 作为引擎，或重启阅读软件。
+  </Accordion>
+</Accordions>
+
+## 沉浸式朗读
+
+<Accordions>
+  <Accordion title="为什么有的台词没有用角色声音？">
+    台词需要明确署名（如「张三说」）或已手动绑定角色。无线索、线索冲突、引号未闭合时会回退默认音色；Talkify 不推断代词、性别与人物关系。详见[沉浸式朗读](/docs/features/immersive)。
+  </Accordion>
+  <Accordion title="沉浸式朗读会额外收费吗？">
+    云端方案会按角色与段落拆分请求，调用次数增加，可能产生额外费用；本地模型不产生调用费用。可以在试听工作台查看分段效果。
+  </Accordion>
+  <Accordion title="为什么试听和阅读器效果不一样？">
+    每个朗读请求独立解析，阅读软件按句、按段或整章提交文本的方式会影响轮读与线索提取。这是正常现象，可通过手动绑定角色或调整阅读软件分段缓解。
+  </Accordion>
+</Accordions>
+
+## 本地模型与其他
+
+<Accordions>
+  <Accordion title="本地模型有多大？可以商用吗？">
+    约 204 MB，下载后离线可用。模型权重基于 Emilia 数据集训练（CC-BY-NC-4.0），仅供个人学习等非商业用途。
+  </Accordion>
+  <Accordion title="本地模型下载失败怎么办？">
+    常见原因是磁盘空间不足、网络超时或校验失败。清理空间后重试即可，失败时会自动清理半成品。
+  </Accordion>
+  <Accordion title="如何反馈问题或建议？">
+    在 [GitHub Issues](https://github.com/LonePheasantWarrior/TalkifyTTS/issues) 提交问题，或加入 QQ 群 `1087849270`（技术交流，禁止商业推广）。
+  </Accordion>
+  <Accordion title="如何支持项目？">
+    在关于页可以直接打赏（微信 / 支付宝二维码会保存到相册），也欢迎给 [GitHub 仓库](https://github.com/LonePheasantWarrior/TalkifyTTS) 点一个 Star。
+  </Accordion>
+</Accordions>

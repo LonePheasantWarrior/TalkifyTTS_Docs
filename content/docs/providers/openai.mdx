@@ -1,0 +1,73 @@
+---
+title: OpenAI 与兼容平台
+description: 13 种官方音色与风格指令，也能接入任意 OpenAI 兼容转接平台。
+---
+
+OpenAI 供应商遵循 `POST /v1/audio/speech` 规范，除了官方服务，也可以把 API 地址指向任意兼容该规范的第三方转接平台。
+
+## 获取 API Key
+
+1. 打开 [OpenAI Platform](https://platform.openai.com/api-keys) 并登录。
+2. 点击 **Create new secret key**，复制生成的 `sk-` 开头密钥（只显示一次）。
+
+## 配置步骤
+
+<Steps>
+  <Step>
+
+### 选择 OpenAI
+
+在首页「当前模型」中选择 **OpenAI**。
+
+  </Step>
+  <Step>
+
+### 填写 API Key
+
+把密钥粘贴到「API Key」输入框。
+
+  </Step>
+  <Step>
+
+### 选择声音
+
+内置 13 种音色：`alloy`（均衡）、`ash`（沉稳）、`ballad`（抒情）、`coral`（温暖）、`echo`（圆滑）、`fable`（叙事）、`nova`（活力）、`onyx`（浑厚）、`sage`（睿智）、`shimmer`（空灵）、`verse`（多变）、`marin`（自然）、`cedar`（醇厚）。
+
+  </Step>
+  <Step>
+
+### 风格指令（可选）
+
+在「风格指令」里描述想要的朗读风格，如「用专业新闻主播的口吻朗读，字正腔圆，语速适中」。详见[风格指令与导演模式](/docs/features/style)。
+
+  </Step>
+  <Step>
+
+### 保存并试听
+
+点击「保存配置」，回首页点「播放」。
+
+  </Step>
+</Steps>
+
+## 使用第三方转接平台
+
+很多第三方平台提供 OpenAI 兼容接口，配置时注意三点：
+
+- **API 地址**：在高级设置里填写平台提供的完整端点，必须包含 `/audio/speech` 路径，且使用 HTTPS。
+- **自定义声音 ID**：平台自己的音色标识可以填在「自定义声音 ID（可选）」里。它**优先于**上方选中的内置音色；此时「声音选择」会显示为「自定义」。重新从列表选择内置音色会清空自定义 ID。
+- **模型 ID**：在高级设置里改成平台要求的模型名；留空时使用默认的 `gpt-4o-mini-tts`。
+
+<Callout type="warn" title="必须支持 PCM 输出">
+Talkify 请求 `response_format=pcm` 并按 PCM 播放。如果第三方端点忽略这个参数、返回 MP3 或 WAV，播放会出现噪声。请使用确认支持 PCM 输出的端点或官方地址。
+</Callout>
+
+## 高级设置
+
+| 配置项 | 默认值 | 说明 |
+|:---|:---|:---|
+| API 地址 | `https://api.openai.com/v1/audio/speech` | 完整端点；第三方转接平台填其完整地址 |
+| 模型 ID | `gpt-4o-mini-tts` | 留空使用默认模型 |
+| 代理协议 | 无 | 可选无 / HTTP / SOCKS |
+| 代理主机 | 空 | 如 `127.0.0.1`，仅配置代理时生效 |
+| 代理端口 | 空 | 如 `7890`，范围 1–65535 |

@@ -1,0 +1,77 @@
+---
+title: 下载与安装
+description: 选对安装包，一分钟装好 Talkify。
+---
+
+## 系统要求
+
+| 项目 | 要求 |
+|:---|:---|
+| 系统版本 | Android 7.0（API 24）及以上 |
+| 安装权限 | 需要允许「安装未知来源应用」 |
+| 其它 | 无需 Root；建议允许通知权限与后台运行（用于连续朗读） |
+
+## 选哪个安装包
+
+同一版本会提供多个架构的 APK，**绝大多数手机选 `arm64-v8a`**。拿不准点下面的选择器：
+
+<AbiPicker />
+
+| 文件后缀 | 适用设备 | 建议 |
+|:---|:---|:---|
+| `arm64-v8a` | 2018 年后的主流 64 位手机 | 首选 |
+| `armeabi-v7a` | 老旧的 32 位手机 | 旧机专用 |
+| `x86_64` | 电脑上的 Android 模拟器 | 真机不要选 |
+| `universal` | 全部架构 | 不确定时选它，体积更大但一定能装 |
+
+## 从哪里下载
+
+<Tabs items={['GitHub Releases', 'Gitee Releases']}>
+  <Tab value="GitHub Releases">
+    前往 [GitHub Releases](https://github.com/LonePheasantWarrior/TalkifyTTS/releases/latest)，在最新版本的 **Assets** 里下载对应架构的 APK。
+
+    海外网络或习惯用 GitHub 的用户首选。
+  </Tab>
+  <Tab value="Gitee Releases">
+    前往 [Gitee Releases](https://gitee.com/LonePheasantWarrior/talkify/releases/latest)，国内下载通常更快。
+
+    Gitee 同步的版本可能略少于 GitHub，想用最新版本请以 GitHub Releases 为准。
+  </Tab>
+</Tabs>
+
+## 安装步骤
+
+<Steps>
+  <Step>
+
+### 下载 APK
+
+点击对应架构的 `.apk` 文件下载到手机。
+
+  </Step>
+  <Step>
+
+### 点击安装
+
+在文件管理器或浏览器下载列表中点开 APK。首次安装时系统会提示允许当前应用「安装未知应用」，按提示授权后返回继续安装。
+
+  </Step>
+  <Step>
+
+### 打开 Talkify
+
+安装完成后直接打开。首次启动会进入权限与默认引擎引导，见下一页。
+
+  </Step>
+</Steps>
+
+<Callout type="tip" title="覆盖安装不丢配置">
+后续升级直接下载新版 APK 覆盖安装即可，供应商配置与沉浸式朗读方案都会保留。只有签名不一致时才需要卸载重装。
+</Callout>
+
+## 如何更新
+
+- **应用内更新**：点击主界面顶部的 **Talkify** 标题进入关于页，点「检查更新」。应用会自动匹配你手机对应的架构 APK。
+- **手动更新**：重新下载新版 APK 覆盖安装即可。如果检查更新提示网络或 GitHub 服务不可用，可直接前往 Releases 页面或 Gitee 下载。
+
+下一步：[首次启动与系统接入](/docs/start/setup)。

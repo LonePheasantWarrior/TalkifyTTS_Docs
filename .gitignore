@@ -1,0 +1,39 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# fumadocs generated content
+.source
+
+# build & test
+/build
+/coverage
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# env & secrets
+.env
+.env*.local
+*.pem
+
+# editors & os
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# misc
+/.pnp
+.pnp.js
+.vercel
+.workbuddy/

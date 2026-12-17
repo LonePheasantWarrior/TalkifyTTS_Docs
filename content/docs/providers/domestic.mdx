@@ -1,0 +1,193 @@
+---
+title: 国产云端模型
+description: 阿里云百炼、火山引擎、腾讯云、MiniMax、小米 MiMo，凭据一次填好随时切换。
+---
+
+这五家供应商均可在国内直接访问，不需要代理。到各自控制台申请密钥，填进 Talkify 即可使用。云端模型按量计费，先确认各平台的额度与价格。
+
+## 申请密钥与配置
+
+<Tabs items={['阿里云百炼', '火山引擎', '腾讯云', 'MiniMax', '小米 MiMo']}>
+  <Tab value="阿里云百炼">
+    **获取 API Key**
+
+    <Steps>
+      <Step>
+
+      打开 [阿里云百炼 · API-KEY 管理](https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key) 并登录阿里云账号（需实名认证）。首次使用按页面提示开通百炼服务。
+
+      </Step>
+      <Step>
+
+      点击「创建 API-KEY」，复制生成的密钥。
+
+      </Step>
+      <Step>
+
+      回到 Talkify：首页「当前模型」→ 阿里云百炼 → 粘贴 API Key → 选择声音 → 保存配置。
+
+      </Step>
+    </Steps>
+
+    <ShotKeyAliyun />
+
+    | 项目 | 说明 |
+    |:---|:---|
+    | 必填 | API Key |
+    | 默认模型 | `qwen3-tts-flash` |
+    | 音色 | 48 种，多语种（中、英、日、韩、德、法、西等） |
+    | 高级设置 | API 地址、模型 ID，留空即用默认值 |
+  </Tab>
+  <Tab value="火山引擎">
+    **获取 API Key**
+
+    <Steps>
+      <Step>
+
+      打开 [火山引擎 · 语音合成体验页](https://console.volcengine.com/speech/new/experience/tts) 并登录火山引擎账号（需实名认证）。
+
+      </Step>
+      <Step>
+
+      按页面引导开通语音合成服务。如果页面提示需要先创建资源项目，跟随引导创建即可。
+
+      </Step>
+      <Step>
+
+      点击右上角的「API 调用」按钮，在弹窗里找到「获取 API Key」并复制。
+
+      </Step>
+      <Step>
+
+      回到 Talkify：首页「当前模型」→ 火山引擎 → 粘贴 API Key → 选择声音 → 保存配置。
+
+      </Step>
+    </Steps>
+
+    <ShotKeyVolcengine />
+
+    | 项目 | 说明 |
+    |:---|:---|
+    | 必填 | API Key |
+    | 默认模型 | `seed-tts-2.0`（豆包语音合成 2.0） |
+    | 音色 | 443 种，覆盖通用、有声阅读、角色扮演等多种场景 |
+    | 语言 | 中、英，部分音色支持方言与多语种 |
+    | 高级设置 | API 地址、模型 ID，留空即用默认值 |
+
+    **适合**：中文小说朗读。音色库庞大，可以先在主界面多听几种再决定。
+  </Tab>
+  <Tab value="腾讯云">
+    **获取 Secret ID 与 Secret Key**
+
+    <Steps>
+      <Step>
+
+      打开 [腾讯云 · 语音合成体验页](https://aivoice.cloud.tencent.com/tts-experience) 并登录腾讯云账号（需实名认证），按页面提示开通语音合成服务。
+
+      </Step>
+      <Step>
+
+      点击页面右上角的「接入指引」，按指引获取 **SecretID** 与 **SecretKey**。
+
+      </Step>
+      <Step>
+
+      记下 **AppID**：可在「接入指引」或腾讯云控制台账号信息中查看。
+
+      </Step>
+      <Step>
+
+      回到 Talkify：首页「当前模型」→ 腾讯云 → 依次填入 App ID、Secret ID、Secret Key → 选择声音 → 保存配置。**三项缺一不可**。
+
+      </Step>
+    </Steps>
+
+    <ShotKeyTencent />
+
+    | 项目 | 说明 |
+    |:---|:---|
+    | 必填 | **App ID、Secret ID、Secret Key 三项都要填** |
+    | 默认模型 | `tencent-tts` |
+    | 音色 | 48 种，涵盖超自然、大模型、精品等系列 |
+    | 采样率 | 不同音色可能是 8k / 16k / 24k，沉浸式朗读同一方案内需保持一致 |
+
+    **适合**：需要超自然系列音色的场景。凭据缺失任何一项都无法合成。
+
+    <Callout type="tip" title="密钥安全">
+      SecretKey 只在创建时完整显示。建议为 Talkify 单独创建子账号密钥，只授予语音合成相关权限，不要直接使用主账号密钥。
+    </Callout>
+  </Tab>
+  <Tab value="MiniMax">
+    **获取 API Key**
+
+    <Steps>
+      <Step>
+
+      打开 [MiniMax 开放平台 · 接口密钥](https://platform.minimax.cn/console/keys) 并登录（需实名认证，按平台提示完成）。
+
+      </Step>
+      <Step>
+
+      点击创建新的 API Key，复制生成的密钥。若页面提示只显示一次，请立即保存。
+
+      </Step>
+      <Step>
+
+      回到 Talkify：首页「当前模型」→ MiniMax → 粘贴 API Key → 选择声音 → 保存配置。
+
+      </Step>
+    </Steps>
+
+    <ShotKeyMiniMax />
+
+    | 项目 | 说明 |
+    |:---|:---|
+    | 必填 | API Key |
+    | 默认模型 | `speech-2.8-turbo` |
+    | 音色 | 144 种 |
+    | 技术特点 | 32 kHz 高采样率，WebSocket 流式合成 |
+    | 额外设置 | 合成模式、语言增强、英文规范化（见下表） |
+
+    | 设置项 | 可选项 | 说明 |
+    |:---|:---|:---|
+    | 合成模式 | 默认 / 更自然韵律 / 更快速度 | 在自然度与速度之间取舍 |
+    | 语言增强 | 关闭 / 自动 / 中文 / 英文 | 改善指定语言的识别与合成效果 |
+    | 英文规范化 | 开启 / 关闭 | 把英文文本规范化后再合成 |
+  </Tab>
+  <Tab value="小米 MiMo">
+    **获取 API Key**
+
+    <Steps>
+      <Step>
+
+      打开 [小米 MiMo 开放平台 · API Keys](https://mimo.mi.com/platform/console/api-keys) 并登录小米账号（需实名认证，按平台提示完成）。
+
+      </Step>
+      <Step>
+
+      按页面提示创建 API Key，复制生成的密钥。
+
+      </Step>
+      <Step>
+
+      回到 Talkify：首页「当前模型」→ 小米 MiMo → 粘贴 API Key → 选择声音 → 按需填写风格指令 → 保存配置。
+
+      </Step>
+    </Steps>
+
+    <ShotKeyXiaomi />
+
+    | 项目 | 说明 |
+    |:---|:---|
+    | 必填 | API Key |
+    | 默认模型 | `mimo-v2.5-tts` |
+    | 音色 | 9 种：MiMo-默认、冰糖、茉莉、苏打、白桦、Mia、Chloe、Milo、Dean |
+    | 特点 | 兼容 OpenAI API，支持自然语言风格指令 |
+
+    **风格指令**：在配置页的「风格指令（可选）」里填写，如「用温柔的语气朗读」「用新闻播报风格朗读」。写法参考[风格指令与导演模式](/docs/features/style)。
+  </Tab>
+</Tabs>
+
+<Callout type="warn" title="配置后先试听">
+保存配置后回首页点「播放」。如果报错，按顺序核对：密钥是否复制完整、账号是否已开通对应语音服务、余额或免费额度是否充足。
+</Callout>

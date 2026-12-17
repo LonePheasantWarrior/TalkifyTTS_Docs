@@ -1,0 +1,4 @@
+{
+  "title": "供应商配置",
+  "pages": ["index", "azure", "domestic", "openai", "google"]
+}

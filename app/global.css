@@ -1,0 +1,334 @@
+@import 'tailwindcss';
+@import 'fumadocs-ui/css/neutral.css';
+@import 'fumadocs-ui/css/preset.css';
+
+/* ==========================================================================
+   Talkify 设计系统 —— 暖米白底 + 青柠橄榄绿，与 App 的 Material 3 主题同源
+   ========================================================================== */
+
+@theme {
+  --font-sans: 'Inter', 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Noto Sans SC',
+    'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, 'Menlo', 'Consolas', monospace;
+
+  --color-brand-lime: hsl(68 58% 76%);
+  --color-brand-lime-soft: hsl(68 62% 88%);
+  --color-brand-olive: hsl(82 42% 26%);
+  --color-brand-ink: hsl(82 35% 9%);
+  --color-brand-cream: hsl(55 40% 97%);
+  --color-brand-sand: hsl(55 30% 92%);
+
+  --animate-tf-float: tf-float 7s ease-in-out infinite;
+  --animate-tf-wave: tf-wave 1.15s ease-in-out infinite;
+  --animate-tf-marquee: tf-marquee 38s linear infinite;
+  --animate-tf-fade-up: tf-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-tf-pulse-ring: tf-pulse-ring 3.2s ease-out infinite;
+  --animate-tf-blob: tf-blob 18s ease-in-out infinite;
+}
+
+:root {
+  --color-fd-background: hsl(55 40% 97%);
+  --color-fd-foreground: hsl(82 32% 11%);
+  --color-fd-muted: hsl(55 28% 92%);
+  --color-fd-muted-foreground: hsl(78 10% 38%);
+  --color-fd-popover: hsl(55 45% 99%);
+  --color-fd-popover-foreground: hsl(82 32% 12%);
+  --color-fd-card: hsl(55 32% 94%);
+  --color-fd-card-foreground: hsl(82 32% 11%);
+  --color-fd-border: hsl(72 18% 80% / 75%);
+  --color-fd-primary: hsl(84 44% 27%);
+  --color-fd-primary-foreground: hsl(68 60% 94%);
+  --color-fd-secondary: hsl(55 28% 91%);
+  --color-fd-secondary-foreground: hsl(82 32% 14%);
+  --color-fd-accent: hsl(68 50% 84% / 65%);
+  --color-fd-accent-foreground: hsl(84 44% 16%);
+  --color-fd-ring: hsl(84 44% 38%);
+  --color-fd-overlay: hsla(80 30% 10% / 0.28);
+
+  --fd-layout-width: 1420px;
+}
+
+.dark {
+  --color-fd-background: hsl(82 22% 6%);
+  --color-fd-foreground: hsl(64 24% 92%);
+  --color-fd-muted: hsl(80 14% 13%);
+  --color-fd-muted-foreground: hsl(68 12% 64%);
+  --color-fd-popover: hsl(80 18% 9%);
+  --color-fd-popover-foreground: hsl(64 24% 92%);
+  --color-fd-card: hsl(80 16% 10%);
+  --color-fd-card-foreground: hsl(64 24% 94%);
+  --color-fd-border: hsl(76 15% 32% / 45%);
+  --color-fd-primary: hsl(68 64% 74%);
+  --color-fd-primary-foreground: hsl(84 45% 12%);
+  --color-fd-secondary: hsl(80 14% 15%);
+  --color-fd-secondary-foreground: hsl(64 24% 92%);
+  --color-fd-accent: hsl(84 28% 20% / 70%);
+  --color-fd-accent-foreground: hsl(68 50% 88%);
+  --color-fd-ring: hsl(68 60% 65%);
+  --color-fd-overlay: hsla(0 0% 0% / 0.5);
+}
+
+.dark #nd-sidebar {
+  --color-fd-muted: hsl(80 14% 13%);
+  --color-fd-secondary: hsl(80 14% 16%);
+  --color-fd-muted-foreground: hsl(68 12% 66%);
+}
+
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+}
+
+html > body[data-scroll-locked] {
+  margin-right: 0px !important;
+  --removed-body-scroll-bar-size: 0px !important;
+}
+
+::selection {
+  background: hsl(68 62% 76%);
+  color: hsl(84 44% 12%);
+}
+
+/* --------------------------------------------------------------------------
+   动效关键帧
+   -------------------------------------------------------------------------- */
+@keyframes tf-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes tf-wave {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tf-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes tf-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tf-pulse-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes tf-blob {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -24px) scale(1.08);
+  }
+  66% {
+    transform: translate(-20px, 18px) scale(0.95);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   装饰性工具类
+   -------------------------------------------------------------------------- */
+.tf-grid-bg {
+  background-image: linear-gradient(to right, var(--color-fd-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-fd-border) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 20%, #000 35%, transparent 78%);
+  opacity: 0.55;
+}
+
+.tf-dot-bg {
+  background-image: radial-gradient(var(--color-fd-border) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.tf-glass {
+  background: color-mix(in srgb, var(--color-fd-background) 72%, transparent);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+}
+
+.tf-lime-pill {
+  background: linear-gradient(120deg, hsl(68 62% 84%), hsl(72 58% 78%));
+  color: hsl(84 44% 16%);
+  box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.55), 0 8px 24px -12px hsl(82 44% 26% / 0.45);
+}
+
+.tf-ink-panel {
+  background: radial-gradient(120% 120% at 15% 0%, hsl(84 36% 18%) 0%, hsl(84 38% 9%) 55%, hsl(86 35% 6%) 100%);
+  color: hsl(64 28% 92%);
+}
+
+.tf-mark {
+  background: linear-gradient(180deg, transparent 58%, hsl(68 62% 78% / 0.85) 58%);
+  padding: 0 0.12em;
+  border-radius: 2px;
+}
+
+.dark .tf-mark {
+  background: linear-gradient(180deg, transparent 58%, hsl(68 48% 38% / 0.65) 58%);
+  color: hsl(64 24% 96%);
+}
+
+.tf-underline-grad {
+  background-image: linear-gradient(90deg, hsl(84 44% 30%), hsl(68 60% 62%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .tf-underline-grad {
+  background-image: linear-gradient(90deg, hsl(68 68% 80%), hsl(80 55% 64%));
+}
+
+.tf-shadow-lift {
+  box-shadow: 0 1px 0 hsla(0, 0%, 100%, 0.6) inset, 0 24px 48px -28px hsl(82 40% 20% / 0.35);
+}
+
+.dark .tf-shadow-lift {
+  box-shadow: 0 1px 0 hsla(0, 0%, 100%, 0.06) inset, 0 24px 48px -28px hsl(0 0% 0% / 0.7);
+}
+
+/* 声波条：通过 style 设置 animationDelay 和高度 */
+.tf-bar {
+  display: inline-block;
+  width: 4px;
+  border-radius: 999px;
+  background: currentColor;
+  transform-origin: center;
+  animation: tf-wave 1.15s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   文档页美化
+   -------------------------------------------------------------------------- */
+.tf-page-accent {
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, hsl(84 44% 32%), hsl(68 62% 66%));
+  margin-bottom: 4px;
+}
+
+#nd-page h1 {
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+#nd-page h2 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  scroll-margin-top: 5rem;
+}
+
+#nd-page h3 {
+  letter-spacing: -0.01em;
+  font-weight: 650;
+}
+
+#nd-page table {
+  font-size: 0.925em;
+}
+
+#nd-page th {
+  background: var(--color-fd-muted);
+  font-weight: 600;
+}
+
+#nd-sidebar {
+  --color-fd-muted: hsl(55 30% 93%);
+}
+
+/* Callout 圆润化 */
+#nd-page [class*='fd-callout'],
+#nd-page .fd-callout {
+  border-radius: 1rem;
+}
+
+/* Tabs 胶囊风 */
+#nd-page [role='tablist'] {
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: var(--color-fd-muted);
+  border: 1px solid var(--color-fd-border);
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+#nd-page [role='tab'] {
+  border-radius: 999px;
+  padding-inline: 0.9rem;
+  font-weight: 500;
+}
+
+#nd-page [role='tab'][data-state='active'],
+#nd-page [role='tab'][aria-selected='true'] {
+  background: var(--color-fd-background);
+  box-shadow: 0 2px 8px -2px hsl(82 40% 20% / 0.25);
+  color: var(--color-fd-foreground);
+}
+
+/* 搜索框圆角 */
+.tf-search [role='dialog'] {
+  border-radius: 1.25rem;
+}
+
+/* 自定义滚动条（桌面） */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(78 12% 70% / 0.55);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(78 16% 55% / 0.7);
+    background-clip: content-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
