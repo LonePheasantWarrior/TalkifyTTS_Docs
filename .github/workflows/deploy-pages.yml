@@ -25,16 +25,10 @@ jobs:
           node-version: 22
           cache: npm
 
-      # 读取 Pages 站点配置：绑定了自定义域名时 base_path 为空，项目页时为 /<repo>
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v5
-
+      # 站点通过自定义域名（public/CNAME）部署在域名根目录，不需要子路径前缀
       - run: npm ci
 
       - run: npm run build
-        env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

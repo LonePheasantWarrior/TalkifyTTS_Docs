@@ -2,8 +2,7 @@
 
 Talkify 的官方用户手册，基于 [Fumadocs](https://fumadocs.dev)（Next.js 静态导出）构建，发布在 GitHub Pages。
 
-- 在线地址：<https://talkify.private-cloud.site/>
-- 仓库：<https://github.com/LonePheasantWarrior/TalkifyTTS_Docs>
+- 在线地址：`https://talkify.private-cloud.site`
 - 内容源：`content/docs/`（MDX + `meta.json` 控制侧栏顺序）
 - 首页：`app/(home)/page.tsx`，文档布局：`app/docs/`
 
@@ -20,27 +19,26 @@ npm run dev        # http://localhost:3000
 npm run build      # 输出到 out/，可直接双击或静态托管
 ```
 
-本地 `npm run build` 不带前缀，生成根路径资源，适配自定义域名 `https://talkify.private-cloud.site/` 与本地预览（`npx serve out`）。
-
-如果改为不绑自定义域名、直接使用项目页 `https://<user>.github.io/<repo>/`，构建时需带上子路径前缀（CI 工作流会自动处理）：
+部署到 GitHub Pages 项目页（如 `https://<user>.github.io/TalkifyTTS/`）时需要带上子路径前缀：
 
 ```bash
-NEXT_PUBLIC_BASE_PATH=/TalkifyTTS_Docs npm run build
+NEXT_PUBLIC_BASE_PATH=/TalkifyTTS npm run build
 ```
+
+本地 `npm run build` 不带前缀，生成的 `out/` 适合放在任意域名根目录或本地预览（`npx serve out`）。
 
 > `public/.nojekyll` 用于让 GitHub Pages 正常提供 `_next/` 下的资源，请勿删除。
 
 ## 发布到 GitHub Pages
 
-仓库已内置 `.github/workflows/deploy-pages.yml`，通过 GitHub Actions 直接部署静态产物（不需要 `gh-pages` 分支，也不需要单独的 Pages 仓库）：
+仓库已内置 `.github/workflows/deploy-pages.yml`，站点发布在自定义域名 `https://talkify.private-cloud.site`（域名根目录，不带子路径前缀；`public/CNAME` 指定域名）：
 
-1. 打开仓库 **Settings → Pages → Build and deployment**，把 Source 设为 **GitHub Actions**。首次部署前必须先完成这一步，否则工作流会在 `configure-pages` 步骤报 `Get Pages site failed`。
-2. **Settings → Pages → Custom domain** 填入 `talkify.private-cloud.site` 并保存。
-3. 在 DNS 服务商处添加解析：主机记录 `talkify`，类型 `CNAME`，记录值 `Lonepheasantwarrior.github.io`（使用 Cloudflare 时关闭代理，仅 DNS）。
-4. 等 DNS 生效、GitHub 签发证书后，在 Pages 设置里勾选 **Enforce HTTPS**。
-5. 推送到 `main` 即自动构建并发布。
+1. 在腾讯云 DNSPod 为 `private-cloud.site` 添加记录：主机记录 `talkify`，类型 `CNAME`，记录值 `lonepheasantwarrior.github.io`。
+2. 打开仓库 **Settings → Pages → Build and deployment**，把 Source 设为 **GitHub Actions**。
+3. 在 **Settings → Pages → Custom domain** 填入 `talkify.private-cloud.site` 并保存（若 DNS 已生效通常无需手动填写，`public/CNAME` 会在部署时生效）；证书签发后勾选 **Enforce HTTPS**。
+4. 推送到 `main` 即自动构建并发布。
 
-工作流先运行 `actions/configure-pages` 读取 Pages 站点配置，把输出的 `base_path` 传给 `NEXT_PUBLIC_BASE_PATH`：绑定自定义域名时为空（根路径），未绑定时为 `/TalkifyTTS_Docs`，无需手动维护。
+本地以子路径方式预览项目页时仍可手动设置 `NEXT_PUBLIC_BASE_PATH=/TalkifyTTS_Docs npm run build`。
 
 封面与截图资源位于 `public/screenshots/`，页面中的 `<Shot>` 组件会自动带上部署前缀。
 
