@@ -1,9 +1,19 @@
 ---
-title: OpenAI 与兼容平台
+title: OpenAI
 description: 13 种官方音色与风格指令，也能接入任意 OpenAI 兼容转接平台。
 ---
 
 OpenAI 供应商遵循 `POST /v1/audio/speech` 规范，除了官方服务，也可以把 API 地址指向任意兼容该规范的第三方转接平台。
+
+## 配置速览
+
+| 项目 | 说明 |
+|:---|:---|
+| 必填 | API Key |
+| 默认模型 | `gpt-4o-mini-tts` |
+| 音色 | 13 种内置音色，支持自定义声音 ID |
+| 特点 | 自然语言风格指令；可接入 OpenAI 兼容转接平台 |
+| 高级设置 | API 地址、模型 ID、代理（HTTP / SOCKS） |
 
 ## 获取 API Key
 
@@ -17,7 +27,7 @@ OpenAI 供应商遵循 `POST /v1/audio/speech` 规范，除了官方服务，也
 
 ### 选择 OpenAI
 
-在首页「当前模型」中选择 **OpenAI**。
+在主界面「当前模型」中选择 **OpenAI**，再点右下角齿轮打开配置编辑。
 
   </Step>
   <Step>
@@ -45,7 +55,7 @@ OpenAI 供应商遵循 `POST /v1/audio/speech` 规范，除了官方服务，也
 
 ### 保存并试听
 
-点击「保存配置」，回首页点「播放」。
+点击「保存配置」，回主界面点「播放」。
 
   </Step>
 </Steps>

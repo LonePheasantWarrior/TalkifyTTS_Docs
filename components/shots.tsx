@@ -4,13 +4,15 @@ import { WebShot } from '@/components/WebShot';
 /**
  * 手册里用到的截图位。统一在这里声明，MDX 中只写无属性标签：
  * 1) 搜索索引不会把组件属性当正文收录；
- * 2) 后续替换截图只需放文件到 public/screenshots/，无需改文案。
+ * 2) 后续替换截图只需放文件到 public/screenshots/app/ 或 provider/，无需改文案。
+ *
+ * 图片统一为 WebP（应用截图宽 720px、网页截图宽 1500px），兼顾清晰度与加载速度。
  */
 
 export function ShotHome() {
   return (
     <Shot
-      src="/screenshots/home.jpg"
+      src="/screenshots/app/home.webp"
       alt="Talkify 主界面：当前模型、文本输入、声音选择与播放按钮"
       caption="主界面一览：当前模型、输入要合成的文本、选择声音、播放"
       size="md"
@@ -18,13 +20,32 @@ export function ShotHome() {
   );
 }
 
+export function ShotNotification() {
+  return (
+    <Shot
+      src="/screenshots/app/permission-notification.webp"
+      alt="Talkify 首次启动时的通知权限申请弹窗"
+      caption="通知权限：朗读时在通知栏显示运行状态"
+    />
+  );
+}
+
+export function ShotBackground() {
+  return (
+    <Shot
+      src="/screenshots/app/permission-background.webp"
+      alt="Talkify 首次启动时的允许后台运行权限申请弹窗"
+      caption="后台运行：避免电池优化中断朗读"
+    />
+  );
+}
+
 export function ShotSetup() {
   return (
     <Shot
-      src="/screenshots/setup.jpg"
-      alt="Talkify 首次启动权限引导与设为默认引擎横幅"
-      request="首次启动的权限引导弹窗，或主界面顶部的「设为默认语音合成供应商」横幅"
-      caption="首次启动引导与默认引擎横幅"
+      src="/screenshots/app/default-provider.webp"
+      alt="Talkify 主界面顶部的「设为默认供应商」提示横幅"
+      caption="主界面横幅：点击后把 Talkify 设为系统默认语音引擎"
     />
   );
 }
@@ -32,10 +53,9 @@ export function ShotSetup() {
 export function ShotProviders() {
   return (
     <Shot
-      src="/screenshots/settings-providers.jpg"
-      alt="Talkify 供应商选择与配置界面"
-      request="供应商选择弹窗（列出 8 家云端模型与本地模型）"
-      caption="系统接入后，在首页选择声音来源"
+      src="/screenshots/app/providers.webp"
+      alt="Talkify 供应商选择列表：Azure、火山引擎、腾讯云、阿里云百炼、小米、MiniMax、Google、OpenAI、Fish Audio、ElevenLabs 与本地模型"
+      caption="选择供应商：10 家云端服务与本地模型"
     />
   );
 }
@@ -43,32 +63,19 @@ export function ShotProviders() {
 export function ShotImmersive() {
   return (
     <Shot
-      src="/screenshots/immersive.jpg"
-      alt="沉浸式朗读设置页：方案、旁白与对白音色、人物配音列表"
-      request="沉浸式朗读设置页（方案名称、旁白音色、对白音色、人物配音列表、台词符号与「用于系统朗读」开关）"
-      caption="沉浸式朗读设置页"
+      src="/screenshots/app/immersive.webp"
+      alt="沉浸式朗读听感页：旁白、对白、应答音色与按角色着色的试听段落"
+      caption="听感：旁白、对白、应答各用各的声音"
     />
   );
 }
 
-export function ShotStudio() {
+export function ShotImmersiveAdvanced() {
   return (
     <Shot
-      src="/screenshots/studio.jpg"
-      alt="试听工作台：原文分段、彩色角色标注与试听按钮"
-      request="点「试听全文」或「编辑原文」后的试听工作台（原文分段、角色颜色标记、试听此段/试听全文、批量配音按钮）"
-      caption="试听工作台：先听效果，再保存方案"
-    />
-  );
-}
-
-export function ShotLocalModel() {
-  return (
-    <Shot
-      src="/screenshots/local-model.jpg"
-      alt="本地模型配置页：模型选择、下载进度与音色列表"
-      request="本地模型配置页（选择模型 ZipVoice-Distill、下载按钮/进度与下方 12 个音色）"
-      caption="本地模型配置页：下载后即可选择音色"
+      src="/screenshots/app/immersive-advanced.webp"
+      alt="沉浸式朗读进阶设置页：方案名称、供应商与旁白、对白、应答音色"
+      caption="进阶设置：方案名称、供应商与基础音色"
     />
   );
 }
@@ -76,9 +83,8 @@ export function ShotLocalModel() {
 export function ShotAbout() {
   return (
     <Shot
-      src="/screenshots/about.jpg"
+      src="/screenshots/app/about.webp"
       alt="Talkify 关于页：版本、开源仓库、QQ群、匿名统计开关与打赏入口"
-      request="关于页整页截图（版本号、开源仓库、QQ群、匿名统计开关、隐私说明、打赏支持、检查更新）"
       caption="关于页：版本、更新、隐私与打赏入口都在这里"
     />
   );
@@ -89,9 +95,8 @@ export function ShotAbout() {
 export function ShotKeyAliyun() {
   return (
     <WebShot
-      src="/screenshots/key-aliyun.jpg"
-      alt="阿里云百炼 API-KEY 管理页面，含「创建 API-KEY」按钮"
-      request="阿里云百炼「API-KEY 管理」页面（露出「创建 API-KEY」按钮与密钥列表，密钥请打码）"
+      src="/screenshots/provider/key-aliyun.webp"
+      alt="阿里云百炼 API-KEY 管理页面，含「创建 API-KEY」按钮，账号与密钥已打码"
       caption="阿里云百炼：API-KEY 管理页创建密钥"
     />
   );
@@ -100,9 +105,8 @@ export function ShotKeyAliyun() {
 export function ShotKeyVolcengine() {
   return (
     <WebShot
-      src="/screenshots/key-volcengine.jpg"
+      src="/screenshots/provider/key-volcengine.webp"
       alt="火山引擎语音合成体验页，右上角「API 调用」按钮与获取 API Key 入口"
-      request="火山引擎语音合成体验页点击右上角「API 调用」后的弹窗（含「获取 API Key」入口，密钥请打码）"
       caption="火山引擎：体验页右上角「API 调用」里获取 API Key"
     />
   );
@@ -111,9 +115,8 @@ export function ShotKeyVolcengine() {
 export function ShotKeyTencent() {
   return (
     <WebShot
-      src="/screenshots/key-tencent.jpg"
+      src="/screenshots/provider/key-tencent.webp"
       alt="腾讯云语音合成体验页，右上角「接入指引」与 SecretID、SecretKey 获取位置"
-      request="腾讯云语音合成体验页点击右上角「接入指引」后的面板（含 SecretID、SecretKey 获取说明，密钥请打码）"
       caption="腾讯云：右上角「接入指引」获取 SecretID 与 SecretKey"
     />
   );
@@ -122,9 +125,8 @@ export function ShotKeyTencent() {
 export function ShotKeyMiniMax() {
   return (
     <WebShot
-      src="/screenshots/key-minimax.jpg"
-      alt="MiniMax 开放平台接口密钥页面，含创建 API Key 按钮"
-      request="MiniMax 开放平台「接口密钥」页面（露出创建 API Key 按钮与密钥列表，密钥请打码）"
+      src="/screenshots/provider/key-minimax.webp"
+      alt="MiniMax 开放平台接口密钥页面，含创建 API Key 按钮，账号与密钥已打码"
       caption="MiniMax：接口密钥页创建 API Key"
     />
   );
@@ -133,10 +135,29 @@ export function ShotKeyMiniMax() {
 export function ShotKeyXiaomi() {
   return (
     <WebShot
-      src="/screenshots/key-xiaomi.jpg"
+      src="/screenshots/provider/key-xiaomi.webp"
       alt="小米 MiMo 开放平台 API Keys 页面，含创建 API Key 按钮"
-      request="小米 MiMo 开放平台「API Keys」页面（露出创建 API Key 按钮与密钥列表，密钥请打码）"
       caption="小米 MiMo：API Keys 页创建密钥"
+    />
+  );
+}
+
+export function ShotKeyFishAudio() {
+  return (
+    <WebShot
+      src="/screenshots/provider/key-fishaudio.webp"
+      alt="Fish Audio API 密钥页面，含「创建 API 密钥」按钮，密钥已打码"
+      caption="Fish Audio：API 密钥页创建密钥"
+    />
+  );
+}
+
+export function ShotKeyElevenLabs() {
+  return (
+    <WebShot
+      src="/screenshots/provider/key-elevenlabs.webp"
+      alt="ElevenLabs API 密钥页面，含「创建密钥」按钮，密钥已打码"
+      caption="ElevenLabs：API 密钥页创建密钥"
     />
   );
 }

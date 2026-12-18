@@ -22,4 +22,6 @@ export const docsLlms = llms(source, {
   renderPage: async (page) => `# ${page.data.title} (${page.url})
 
 ${await page.data.getText('processed')}`,
+  // 静态导出下每页 Markdown 的真实地址是 /llms.mdx/<path>.md，而不是 /<path>.md
+  renderUrl: (item) => (item.url.endsWith('.md') ? `/llms.mdx${item.url}` : item.url),
 });

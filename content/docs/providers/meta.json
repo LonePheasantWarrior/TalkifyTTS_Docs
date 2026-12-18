@@ -1,4 +1,4 @@
 {
   "title": "供应商配置",
-  "pages": ["index", "azure", "domestic", "openai", "google"]
+  "pages": ["index", "azure", "aliyun", "volcengine", "tencent", "minimax", "xiaomi", "openai", "google", "fishaudio", "elevenlabs", "local"]
 }

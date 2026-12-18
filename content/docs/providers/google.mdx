@@ -5,6 +5,17 @@ description: 30 种预置音色、100+ 语言，支持行内表演标签与双�
 
 Google Gemini TTS 提供 30 种预置音色，覆盖 100 多种语言。中国大陆无法直连 Google 服务，需要在配置里设置代理或自定义 API 地址。
 
+## 配置速览
+
+| 项目 | 说明 |
+|:---|:---|
+| 必填 | API Key |
+| 默认模型 | `gemini-3.8-flash-lite-tts` |
+| 音色 | 30 种预置音色 |
+| 语言 | 100+ 种 |
+| 特点 | 整段风格指令 + 行内表演标签；interactions / generateContent 双接口规范 |
+| 高级设置 | 接口规范、API 地址、模型 ID、代理（HTTP / SOCKS） |
+
 ## 获取 API Key
 
 1. 打开 [Google AI Studio](https://aistudio.google.com/) 并登录。
@@ -17,7 +28,7 @@ Google Gemini TTS 提供 30 种预置音色，覆盖 100 多种语言。中国�
 
 ### 选择 Google
 
-在首页「当前模型」中选择 **Google**。
+在主界面「当前模型」中选择 **Google**，再点右下角齿轮打开配置编辑。
 
   </Step>
   <Step>
@@ -54,14 +65,14 @@ Google Gemini TTS 提供 30 种预置音色，覆盖 100 多种语言。中国�
 
 **应用内代理**：高级设置 → 代理协议选 HTTP 或 SOCKS，填写代理主机（如 `127.0.0.1`）与端口（如 `7890`，填本机代理客户端提供的端口）。
 
-**自定义 API 地址**：指向反向代理或兼容服务。地址语义随接口规范变化：interactions 填完整端点，generateContent 填 `/models` 之前的基础地址。
+**自定义 API 地址**：指向反向代理或兼容服务。地址语义随接口规范变化：interactions 填完整端点；generateContent 填以 `/models` 结尾的基础地址（默认 `https://generativelanguage.googleapis.com/v1beta/models`），应用会自动在其后拼接模型名与 `:streamGenerateContent`。
 
   </Step>
   <Step>
 
 ### 保存并试听
 
-点击「保存配置」，回首页点「播放」验证是否连通。
+点击「保存配置」，回主界面点「播放」验证是否连通。
 
   </Step>
 </Steps>

@@ -7,7 +7,7 @@ export function WaveMark({ className }: { className?: string }) {
     <span
       aria-hidden
       className={cn(
-        'inline-flex items-end justify-center gap-[2.5px] h-5 w-5 text-brand-olive dark:text-brand-lime',
+        'inline-flex items-end justify-center gap-[2.5px] h-5 w-5 text-brand-ink',
         className,
       )}
     >

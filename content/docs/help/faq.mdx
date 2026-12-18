@@ -13,7 +13,7 @@ description: 关于安装、配置、朗读与隐私的高频疑问。
     Android 7.0（API 24）及以上。绝大多数手机选择 `arm64-v8a` 安装包；32 位旧机选 `armeabi-v7a`，模拟器选 `x86_64`，拿不准选 `universal`。详见[下载与安装](/docs/start/install)。
   </Accordion>
   <Accordion title="为什么系统里找不到 Talkify 这个朗读引擎？">
-    先打开 Talkify 完成「设为默认引擎」。也可以手动进入系统设置 → 无障碍 / 辅助功能 → 文字转语音输出 → 首选引擎 → Talkify。部分品牌手机的菜单名称略有不同，可以搜索「文字转语音」。
+    打开 Talkify 完成首次引导后，进入系统设置 → 无障碍 / 辅助功能 → 文字转语音输出 → 首选引擎 → Talkify。部分品牌手机的菜单名称略有不同，可以搜索「文字转语音」。详见[首次启动与系统接入](/docs/start/setup)。
   </Accordion>
   <Accordion title="我的朗读内容会被上传吗？">
     Talkify 本身不会上传你的朗读文本。使用云端音色时，文本会发送给你选择的供应商用于合成；使用本地模型时完全离线。沉浸式朗读的角色名、别名和原文不会进入日志、通知、遥测或云备份。
@@ -27,13 +27,13 @@ description: 关于安装、配置、朗读与隐私的高频疑问。
 
 <Accordions>
   <Accordion title="哪家供应商最好用？">
-    没有唯一答案，按需求选：不想配置选 Azure；想离线免费选本地模型；中文小说可以试火山引擎、阿里云百炼、腾讯云或 MiniMax；需要风格演绎选 OpenAI、Google Gemini 或小米 MiMo。详见[供应商总览](/docs/providers)。
+    没有唯一答案，按需求选：不想配置选 Azure；想离线免费选本地模型；中文小说可以试火山引擎、阿里云百炼、腾讯云或 MiniMax；需要风格演绎选 OpenAI、Google Gemini 或小米 MiMo；想从海量音色里挑可以试 Fish Audio 或 ElevenLabs。详见[供应商总览](/docs/providers)。
   </Accordion>
   <Accordion title="「默认模型」和「模型 ID」是什么关系？">
     每个供应商有一个默认模型（如 `gpt-4o-mini-tts`）。高级设置里的「模型 ID」留空时使用默认模型，填写后使用你指定的模型。
   </Accordion>
   <Accordion title="自定义 API 地址为什么保存失败？">
-    自定义地址必须使用 HTTPS（Azure 为 WSS），HTTP 明文地址会被拒绝。OpenAI 需填写包含 `/audio/speech` 的完整端点；Google 的地址语义随接口规范变化，详见[Google Gemini](/docs/providers/google)。
+    自定义地址必须使用 HTTPS（Azure、MiniMax、阿里云百炼为 WSS），HTTP 明文地址会被拒绝。OpenAI 需填写包含 `/audio/speech` 的完整端点；Google 的地址语义随接口规范变化，详见[Google Gemini](/docs/providers/google)。
   </Accordion>
   <Accordion title="API Key 保存在哪里？换机后会同步吗？">
     凭据只保存在本机应用私有存储中，不会上传，也不会随账号同步。换机后需要重新填写。
@@ -50,10 +50,17 @@ description: 关于安装、配置、朗读与隐私的高频疑问。
     任何调用 Android 系统 TTS 的应用都可以，例如开源阅读（Legado）、Google Play 图书、浏览器朗读等。自带独立朗读引擎、不调用系统 TTS 的应用不受影响。
   </Accordion>
   <Accordion title="语速和音调怎么调？">
-    语速由阅读软件的系统 TTS 设置决定。Talkify 会把系统语速映射给供应商；对于 Google Gemini、OpenAI 等，语速明显偏快或偏慢时应用会自动附加语速提示，不需要在风格指令里重复描述。
+    语速由阅读软件的系统 TTS 设置决定。Talkify 会把系统语速映射给支持的供应商；对于 Google Gemini、OpenAI，语速明显偏快或偏慢时应用会自动附加语速提示，不需要在风格指令里重复描述。音调同样来自系统 TTS 请求，目前 Azure、MiniMax、阿里云百炼与火山引擎会使用音调参数；其余供应商主要通过换音色来调整音高与质感。
   </Accordion>
   <Accordion title="为什么朗读会中途停止？">
     常见原因是系统电池优化限制了后台联网，或通知被清理导致前台服务被回收。请授予通知权限、允许 Talkify 忽略电池优化，并在朗读时保留通知栏的「Talkify 正在朗读」。
+  </Accordion>
+  <Accordion title="为什么主界面选了音色，正式朗读没生效？" id="voice-preview-not-applied">
+    主界面的「选择声音」只用于**临时试听**：点选的音色不会写入供应商配置，也不会改变阅读软件里正式朗读使用的声音。
+
+    要让新音色在正式合成中生效：在主界面点右下角**齿轮**，打开当前供应商的配置编辑；在「**声音选择**」里挑好音色，再点击「**保存配置**」。之后回到主界面点「播放」或直接在阅读软件里朗读，就会使用新音色。
+
+    Azure、阿里云百炼、火山引擎、腾讯云、MiniMax、小米 MiMo、OpenAI、Google 在配置页直接选声；Fish Audio 与 ElevenLabs 需要先点「浏览音色」选好，同样要点「保存配置」。
   </Accordion>
   <Accordion title="切换供应商后阅读软件还是旧声音？">
     回到 Talkify 确认配置已保存；然后在阅读软件里重新选择 Talkify 作为引擎，或重启阅读软件。

@@ -14,7 +14,7 @@ export function WebShot({
   request,
   className,
 }: {
-  /** 相对 public 的路径，如 /screenshots/key-aliyun.jpg */
+  /** 相对 public 的路径，如 /screenshots/provider/key-aliyun.webp */
   src: string;
   alt: string;
   caption?: string;

@@ -36,11 +36,11 @@ NEXT_PUBLIC_BASE_PATH=/TalkifyTTS npm run build
 1. 在腾讯云 DNSPod 为 `private-cloud.site` 添加记录：主机记录 `talkify`，类型 `CNAME`，记录值 `lonepheasantwarrior.github.io`。
 2. 打开仓库 **Settings → Pages → Build and deployment**，把 Source 设为 **GitHub Actions**。
 3. 在 **Settings → Pages → Custom domain** 填入 `talkify.private-cloud.site` 并保存（若 DNS 已生效通常无需手动填写，`public/CNAME` 会在部署时生效）；证书签发后勾选 **Enforce HTTPS**。
-4. 推送到 `main` 即自动构建并发布。
+4. 推送到 `main` 即自动构建并发布；工作流同时每 6 小时定时重建一次，自动同步最新版本号、APK 文件名与下载次数（数据来自构建时对 GitHub / Gitee Releases 接口的请求，任一平台不可用会自动降级为另一平台，不影响构建成功）。
 
 本地以子路径方式预览项目页时仍可手动设置 `NEXT_PUBLIC_BASE_PATH=/TalkifyTTS_Docs npm run build`。
 
-封面与截图资源位于 `public/screenshots/`，页面中的 `<Shot>` 组件会自动带上部署前缀。
+封面与截图资源位于 `public/screenshots/`（`app/` 为应用截图，`provider/` 为控制台截图，均为 WebP），页面中的 `<Shot>` / `<WebShot>` 组件会自动带上部署前缀。
 
 ## 目录结构
 
@@ -48,40 +48,59 @@ NEXT_PUBLIC_BASE_PATH=/TalkifyTTS npm run build
 |:---|:---|
 | `content/docs/index.mdx` | 手册首页 |
 | `content/docs/start/` | 下载安装、首次启动、在阅读软件中朗读 |
-| `content/docs/features/` | 音色试听、风格指令、沉浸式朗读、本地模型 |
-| `content/docs/providers/` | 供应商总览与各家配置 |
+| `content/docs/features/` | 音色试听、风格指令、沉浸式朗读（`local.mdx` 为旧地址保留的跳转说明页） |
+| `content/docs/providers/` | 供应商总览与各家独立配置页（Azure、阿里云百炼、火山引擎、腾讯云、MiniMax、小米 MiMo、OpenAI、Google Gemini、Fish Audio、ElevenLabs、本地离线模型） |
 | `content/docs/help/` | 常见问题、故障排查 |
 | `content/docs/about.mdx` | 项目、隐私、更新与反馈 |
 | `components/landing/` | 首页与文档侧栏自定义组件 |
+| `components/AmbientBackdrop.tsx` | 全站云母晕染背景（明暗主题自适应） |
+| `components/MdxTable.tsx` | 响应式表格（桌面玻璃表格，移动端自动折叠为卡片） |
+| `components/ScrollProgress.tsx` | 文档页顶部阅读进度条 |
 | `components/Shot.tsx` | 手机截图框（缺图时显示占位说明） |
 | `components/WebShot.tsx` | 桌面网页截图框（控制台操作示意，缺图时显示占位说明） |
-| `components/AbiPicker.tsx` | 安装包架构选择器 |
+| `components/AbiPicker.tsx` / `AbiPickerClient.tsx` | 文档页安装包架构选择器（服务端注入发布数据，客户端交互） |
+| `components/download-guide.tsx` | 设备选项、推荐下载卡片、下载线路弹窗与首页下载引导弹窗（文档页与首页共用） |
+| `components/HomeDownloadButton.tsx` | 首页「下载 APK」按钮：打开与文档页同源的下载引导 |
 | `components/RoleDemo.tsx` | 沉浸式朗读交互演示 |
-| `lib/shared.ts` / `lib/site.ts` | 站点常量、链接与资源前缀 |
+| `lib/release.ts` / `lib/release-types.ts` | 构建时拉取 GitHub / Gitee Releases 数据（版本、APK 文件名、体积、下载次数）并提供纯格式化工具 |
+| `lib/shared.ts` | 站点常量、链接与资源前缀 |
+| `app/sitemap.ts` / `app/robots.ts` | 静态导出的站点地图与爬虫规则 |
 
-## 待补充截图
+## 截图资源
 
-把对应文件放进 `public/screenshots/` 即可自动替换页面中的占位框（建议竖屏截图，宽度 720–1080 px）：
+截图统一放在 `public/screenshots/`，全部使用 WebP（应用截图宽 720px、网页截图宽 1500px，单张约 20–50 KB）。替换截图时放入同名文件即可，无需改动组件；转换命令示例：
 
-| 文件名 | 截取内容 | 用在哪 |
-|:---|:---|:---|
-| `home.jpg` | 主界面（已有） | 首页、音色试听 |
-| `setup.jpg` | 首次启动的权限引导弹窗，或主界面顶部「设为默认语音合成供应商」横幅 | 首次启动与系统接入 |
-| `settings-providers.jpg` | 供应商选择弹窗（列出全部供应商） | 首次启动与系统接入 |
-| `immersive.jpg` | 沉浸式朗读设置页（方案、旁白/对白音色、人物配音、台词符号、用于系统朗读开关） | 沉浸式朗读 |
-| `studio.jpg` | 试听工作台（原文分段、角色颜色标注、试听此段/全文、批量配音） | 沉浸式朗读 |
-| `local-model.jpg` | 本地模型配置页（选择模型、下载进度、12 个音色） | 本地离线模型 |
-| `about.jpg` | 关于页整页 | 关于 Talkify |
+```bash
+cwebp -resize 720 0 -q 78 新截图.jpg -o public/screenshots/app/home.webp
+cwebp -resize 1500 0 -q 78 新截图.png -o public/screenshots/provider/key-aliyun.webp
+```
 
-以上为手机竖屏截图（宽度 720–1080 px）。以下为控制台操作示意，使用桌面浏览器截图（宽屏，约 16:10；**截图前请把密钥打码**）：
+### 应用截图（`public/screenshots/app/`）
 
 | 文件名 | 截取内容 | 用在哪 |
 |:---|:---|:---|
-| `key-aliyun.jpg` | 阿里云百炼「API-KEY 管理」页，露出「创建 API-KEY」按钮与密钥列表 | 国产云端模型（阿里云百炼） |
-| `key-volcengine.jpg` | 火山引擎语音合成体验页点右上角「API 调用」后的弹窗，含「获取 API Key」入口 | 国产云端模型（火山引擎） |
-| `key-tencent.jpg` | 腾讯云语音合成体验页点右上角「接入指引」后的面板，含 SecretID / SecretKey 指引 | 国产云端模型（腾讯云） |
-| `key-minimax.jpg` | MiniMax 开放平台「接口密钥」页，露出创建按钮与密钥列表 | 国产云端模型（MiniMax） |
-| `key-xiaomi.jpg` | 小米 MiMo 开放平台「API Keys」页，露出创建按钮与密钥列表 | 国产云端模型（小米 MiMo） |
+| `home.webp` | 主界面（当前模型、文本输入、声音选择、播放） | 首页、音色试听 |
+| `default-provider.webp` | 首页顶部「设为默认供应商」横幅 | 首次启动与系统接入 |
+| `providers.webp` | 供应商选择弹窗（10 家云端服务与本地模型） | 首次启动与系统接入 |
+| `permission-notification.webp` | 通知权限申请弹窗 | 首次启动与系统接入 |
+| `permission-background.webp` | 允许后台运行权限申请弹窗 | 首次启动与系统接入 |
+| `immersive.webp` | 沉浸式朗读「听感」页（旁白/对白/应答音色与试听段落） | 沉浸式朗读 |
+| `immersive-advanced.webp` | 沉浸式朗读「进阶设置」页（方案名称、供应商、基础音色） | 沉浸式朗读 |
+| `about.webp` | 关于页 | 关于 Talkify |
+
+### 控制台截图（`public/screenshots/provider/`）
+
+宽屏桌面浏览器截图（约 16:10）。**截图前务必把用户名、密钥 ID、API Key、含工作空间标识的 Base URL 等打码**：
+
+| 文件名 | 截取内容 | 用在哪 |
+|:---|:---|:---|
+| `key-aliyun.webp` | 阿里云百炼「API-KEY 管理」页，露出「创建 API-KEY」按钮与密钥列表 | 阿里云百炼 |
+| `key-volcengine.webp` | 火山引擎语音合成体验页点右上角「API 调用」后的弹窗，含「获取 API Key」入口 | 火山引擎 |
+| `key-tencent.webp` | 腾讯云语音合成体验页点右上角「接入指引」后的面板，含 SecretID / SecretKey 指引 | 腾讯云 |
+| `key-minimax.webp` | MiniMax 开放平台「接口密钥」页，露出创建按钮与密钥列表 | MiniMax |
+| `key-xiaomi.webp` | 小米 MiMo 开放平台「API Keys」页，露出创建按钮与密钥列表 | 小米 MiMo |
+| `key-fishaudio.webp` | Fish Audio 「API 密钥」页，露出「创建 API 密钥」按钮与密钥列表 | Fish Audio |
+| `key-elevenlabs.webp` | ElevenLabs 「API 密钥」页，露出「创建密钥」按钮与密钥列表 | ElevenLabs |
 
 ## 技术栈
 

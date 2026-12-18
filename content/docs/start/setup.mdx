@@ -24,7 +24,7 @@ Talkify 是语音合成应用，朗读时需要在通知栏显示运行状态，
 
 ### 设为默认语音引擎
 
-回到主界面，点击顶部的「设为默认语音合成供应商」横幅，在系统「文字转语音」设置中把首选引擎选为 **Talkify**。
+回到主界面，点击顶部的「设为默认供应商」横幅（副标题为「点击此处将 Talkify 设为默认语音合成供应商」），在系统「文字转语音」设置中把首选引擎选为 **Talkify**。
 
 也可以手动进入：**系统设置 → 无障碍 / 辅助功能 → 文字转语音输出 → 首选引擎 → Talkify**（不同品牌手机路径略有差异）。
 
@@ -39,6 +39,8 @@ Talkify 是语音合成应用，朗读时需要在通知栏显示运行状态，
 </Steps>
 
 <div className="my-8 grid gap-6 sm:grid-cols-2">
+  <ShotNotification />
+  <ShotBackground />
   <ShotSetup />
   <ShotProviders />
 </div>

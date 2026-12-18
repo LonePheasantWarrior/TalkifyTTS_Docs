@@ -1,0 +1,80 @@
+---
+title: ElevenLabs
+description: 搜索账户可用音色，支持语言筛选与音色 ID 查询。
+---
+
+ElevenLabs 需要到官网申请 API Key，按平台额度计费。填写 Key 后在应用内搜索可用音色，选好并保存即可使用。
+
+## 配置速览
+
+| 项目 | 说明 |
+|:---|:---|
+| 必填 | API Key（需有音色读取与语音合成权限） |
+| 默认模型 | `eleven_v4_turbo` |
+| 音色 | 在线音色库：全部 / 个人 / 工作区 |
+| 语言 | 中、英、日、韩、法、德、西、葡、俄、阿拉伯、意、印地等（以音色为准） |
+| 模型 | 配置页下拉选择，默认 `eleven_v4_turbo` |
+
+## 获取 API Key
+
+<Steps>
+  <Step>
+
+### 打开 ElevenLabs API 密钥页
+
+打开 [ElevenLabs · API Keys](https://elevenlabs.io/app/developers/api-keys) 并登录账号。
+
+  </Step>
+  <Step>
+
+### 创建并复制密钥
+
+点击「创建密钥」，复制生成的密钥。
+
+  </Step>
+</Steps>
+
+<ShotKeyElevenLabs />
+
+## 在 Talkify 中配置
+
+<Steps>
+  <Step>
+
+### 选择 ElevenLabs
+
+在主界面「当前模型」中选择 **ElevenLabs**，再点右下角齿轮打开配置编辑。
+
+  </Step>
+  <Step>
+
+### 填写 API Key
+
+把密钥粘贴到「API Key」输入框。填好 Key 后选声按钮就会亮起。
+
+  </Step>
+  <Step>
+
+### 浏览并选择音色
+
+点击「浏览 ElevenLabs 音色」，在「全部」「个人」「工作区」中搜索，可按语言筛选；也可以直接粘贴区分大小写的音色 ID。选好音色后回到配置页。
+
+  </Step>
+  <Step>
+
+### 保存并试听
+
+点击「保存配置」，回到主界面点「播放」。需要换音色时，重新点齿轮进入配置，在「声音选择」里换好并保存。
+
+  </Step>
+</Steps>
+
+**选声说明**：
+
+- 语言筛选只用来找音色，不会强制指定朗读语言。
+- 选好并保存后，再次打开「浏览 ElevenLabs 音色」会先显示「近期」，不必等联网加载。
+- 合成需要联网，请确保网络能访问 ElevenLabs 服务。
+
+<Callout type="warn" title="主界面试听选声不会生效于正式朗读">
+主界面点选的音色只对当次试听有效。正式朗读使用的音色，必须在齿轮 →「声音选择」中选好并点击「保存配置」。
+</Callout>

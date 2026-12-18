@@ -19,7 +19,7 @@ export function WaveBars({
       {Array.from({ length: count }).map((_, i) => (
         <span
           key={i}
-          className={cn('tf-bar', barClassName)}
+          className={cn('tf-bar w-1', barClassName)}
           style={{
             height: `${heights[i % heights.length]}%`,
             animationDelay: `${(i % 7) * 0.13}s`,

@@ -10,7 +10,12 @@ export const gitConfig = {
   branch: 'main',
 };
 
-export const giteeUrl = 'https://gitee.com/LonePheasantWarrior/talkify';
+export const giteeConfig = {
+  user: 'LonePheasantWarrior',
+  repo: 'talkify',
+};
+
+export const giteeUrl = `https://gitee.com/${giteeConfig.user}/${giteeConfig.repo}`;
 export const githubUrl = `https://github.com/${gitConfig.user}/${gitConfig.repo}`;
 export const qqGroup = '1087849270';
 

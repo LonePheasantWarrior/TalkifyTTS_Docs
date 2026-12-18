@@ -3,6 +3,9 @@ name: Deploy docs to GitHub Pages
 on:
   push:
     branches: [main]
+  # 定时重建：让最新版本号、APK 文件名与下载次数保持自动同步
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,6 +32,9 @@ jobs:
       - run: npm ci
 
       - run: npm run build
+        env:
+          # 仅用于提高 GitHub API 的速率上限，公开仓库读取不需要额外权限
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
