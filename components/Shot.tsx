@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 import { cn } from '@/lib/cn';
 
 /**
@@ -26,32 +27,26 @@ export function Shot({
   size?: 'sm' | 'md' | 'lg';
 }) {
   const [failed, setFailed] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
   const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
   const url = `${base}${src}`;
   const widths = { sm: 'max-w-[220px]', md: 'max-w-[270px]', lg: 'max-w-[320px]' } as const;
-
-  // 图片可能在 React 水合完成前就已加载失败，onError 不会再触发，需主动检查
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
-  }, []);
 
   return (
     <figure className={cn('not-prose mx-auto flex flex-col items-center', widths[size], className)}>
       <div className="relative w-full">
         <div className="pointer-events-none absolute -inset-8 -z-10 rounded-[3.6rem] bg-[conic-gradient(from_140deg,hsl(72_92%_68%_/_0.8),hsl(36_96%_78%_/_0.68),hsl(158_80%_68%_/_0.68),hsl(195_82%_74%_/_0.55),hsl(72_92%_68%_/_0.8))] opacity-75 blur-2xl animate-tf-blob dark:opacity-30" />
         <div className="rounded-[2.5rem] border border-white/25 bg-[#171a10] p-[7px] shadow-[0_1px_0_rgba(255,255,255,0.25)_inset,0_36px_70px_-32px_rgba(35,39,15,0.65),0_0_0_1px_rgba(120,145,60,0.25)] dark:border-white/15">
-          <div className="relative aspect-[9/19] overflow-hidden rounded-[2.05rem] bg-fd-card">
+          <div className="relative aspect-[720/1567] overflow-hidden rounded-[2.05rem] bg-fd-card">
             {!failed ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                ref={imgRef}
+              <ImageZoom
+                width={720}
+                height={1567}
+                caption={caption}
                 src={url}
                 alt={alt}
                 loading="lazy"
                 onError={() => setFailed(true)}
-                className="h-full w-full object-cover object-top"
+                className="h-auto w-full"
               />
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[repeating-linear-gradient(135deg,var(--color-fd-muted)_0_12px,var(--color-fd-background)_12px_24px)] px-6 text-center">
@@ -76,6 +71,7 @@ export function Shot({
       {caption && (
         <figcaption className="mt-4 text-center text-xs leading-relaxed text-fd-muted-foreground">
           {caption}
+          {!failed && <span className="ml-2 text-fd-primary">点图放大</span>}
         </figcaption>
       )}
     </figure>

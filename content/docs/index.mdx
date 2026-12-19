@@ -1,33 +1,46 @@
 ---
 title: 欢迎使用 Talkify
-description: 把大模型的声音装进你的阅读软件。这是一款 Android 系统级 TTS 引擎，安装一次，所有支持朗读的应用都能用上更好听的声音。
+description: Talkify 是 Android 语音引擎。继续用原来的阅读软件，换成你喜欢的声音。
 ---
 
-Talkify 不替代你的阅读软件，它接管的是 Android 系统的「文字转语音」通道。继续用开源阅读、Google Play 图书或任何支持朗读的 App，只是声音换成了 10 家云端语音服务与本地离线音色。
-
-<Callout type="info" title="第一次使用？">
-按下面顺序读，10 分钟就能开听：**下载安装 → 设为默认引擎 → 在阅读软件里开始朗读**。
-</Callout>
+支持 Android 7.0 及以上。阅读软件需要支持**系统文字转语音（TTS）**。默认使用微软 Azure，联网就能听，不用申请密钥。
 
 ## 从这里开始
 
 <Cards>
   <Card title="下载与安装" href="/docs/start/install">
-    选对手机架构对应的安装包，一分钟装好。
+    主流手机选 arm64-v8a，不确定选 universal。
   </Card>
   <Card title="首次启动与系统接入" href="/docs/start/setup">
     完成通知、后台运行与默认朗读引擎设置。
   </Card>
   <Card title="在阅读软件中朗读" href="/docs/start/read">
-    在开源阅读、Google Play 图书或其他应用里直接开听。
+    选择「系统 TTS」，打开一本书试听。
+  </Card>
+  <Card title="历史版本与下载" href="/docs/versions">
+    查看每个版本的更新内容，下载历史安装包回退。
   </Card>
 </Cards>
 
-## 想深入了解？
+## 换声音或解决问题
+
+<Cards>
+  <Card title="试听与换声" href="/docs/features/preview">
+    首页试听，点齿轮保存正式朗读音色。
+  </Card>
+  <Card title="故障排查" href="/docs/help/troubleshooting">
+    没声音、锁屏中断、换声没生效？按症状查。
+  </Card>
+  <Card title="常见问题" href="/docs/help/faq">
+    费用、隐私、离线使用与问题反馈。
+  </Card>
+</Cards>
+
+## 更多功能
 
 <Cards>
   <Card title="配置供应商" href="/docs/providers">
-    Azure 免 Key 开箱即用，其他云端模型填入自己的 API Key 即可使用。
+    比较 10 家云端服务，查看凭据申请步骤。
   </Card>
   <Card title="风格指令与导演模式" href="/docs/features/style">
     用自然语言控制语气、情绪与演绎方式。
@@ -39,13 +52,3 @@ Talkify 不替代你的阅读软件，它接管的是 Android 系统的「文字
     约 200 MB，下载一次，断网可用，文本不上传；作为备用选项，音质低于云端。
   </Card>
 </Cards>
-
-## 30 秒了解 Talkify
-
-| 你关心的 | 答案 |
-|:---|:---|
-| 支持哪些设备 | Android 7.0 及以上，主流 64 位手机、旧 32 位手机与模拟器都有对应安装包 |
-| 需要付费吗 | Talkify 本身开源免费（MIT）。云端供应商由各自平台计费，Azure 免 Key 与本地模型不产生调用费用 |
-| 需要配置吗 | 不需要。Azure 43 种音色安装即用，本地模型下载约 200 MB 后即可离线使用；其他供应商再按需填写 API Key |
-| 会收集我的阅读内容吗 | 不会。朗读文本不会上传到 Talkify 服务器；云端合成时文本会发给你选择的供应商，本地模型完全离线 |
-| 哪里反馈问题 | [GitHub Issues](https://github.com/LonePheasantWarrior/TalkifyTTS/issues) 或 QQ 群 1087849270（技术交流，禁止商业推广） |

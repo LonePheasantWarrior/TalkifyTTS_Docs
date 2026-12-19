@@ -1,5 +1,6 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { appName, giteeUrl, gitConfig } from './shared';
+import { appName, gitConfig } from './shared';
+import { siteUrl } from './site';
 import { Logo } from '@/components/Logo';
 
 export function baseOptions(): BaseLayoutProps {
@@ -21,12 +22,13 @@ export function baseOptions(): BaseLayoutProps {
       {
         type: 'button',
         text: 'Gitee 下载',
-        url: giteeUrl,
+        url: siteUrl.giteeReleases,
         external: true,
       },
     ],
     themeSwitch: {
       enabled: true,
+      mode: 'light-dark-system',
     },
   };
 }

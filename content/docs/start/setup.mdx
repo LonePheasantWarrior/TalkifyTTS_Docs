@@ -1,57 +1,34 @@
 ---
 title: 首次启动与系统接入
-description: 完成权限与默认引擎设置，让所有应用都能用 Talkify 朗读。
+description: 把 Talkify 设为 Android 默认语音引擎，再让阅读软件调用它。
 ---
 
-打开 Talkify 后，按引导完成下面几步即可。核心目标只有一个：**把 Talkify 设为系统默认的「文字转语音」引擎**。
+## 设为默认引擎
 
-<Steps>
-  <Step>
+1. 打开 Talkify。如果出现权限引导，建议允许通知和后台运行，减少锁屏后朗读中断。
+2. 点首页顶部的 **设为默认朗读引擎** 横幅，系统会打开「文字转语音」设置。
+3. 在系统「文字转语音」设置中，把 **首选引擎** 改为 **Talkify**。返回后，顶部横幅应消失。
 
-### 允许通知权限
+<ShotSetup />
 
-Talkify 是语音合成应用，朗读时需要在通知栏显示运行状态，锁屏后也靠这条通知保持后台运行。在弹窗中点「同意」。
+<Accordions>
+  <Accordion title="没看到横幅，或点了没反应？">
+    在手机设置里搜索「文字转语音」或「TTS」，查看首选引擎。如果已经是 Talkify，直接开始朗读即可。
+  </Accordion>
+  <Accordion title="权限弹窗怎么选？">
+    通知权限点「同意」，再在系统弹窗中允许。后台运行点「去设置」，将 Talkify 的电池策略设为「不受限制」或允许后台运行。不同手机的选项名称可能不同。
 
-  </Step>
-  <Step>
+    <div className="my-4 grid grid-cols-2 gap-3">
+      <ShotNotification />
+      <ShotBackground />
+    </div>
+  </Accordion>
+</Accordions>
 
-### 允许后台运行
+## 确认能听到声音
 
-系统电池优化会限制后台应用联网，导致朗读中途停止。在弹窗中点「去设置」，将 Talkify 设为允许后台运行 / 忽略电池优化。
+联网后在 Talkify 首页点「播放」。默认使用微软 Azure，无需密钥。能听到示例后，再去[阅读软件中开始朗读](/docs/start/read)。
 
-  </Step>
-  <Step>
-
-### 设为默认语音引擎
-
-回到主界面，点击顶部的「设为默认供应商」横幅（副标题为「点击此处将 Talkify 设为默认语音合成供应商」），在系统「文字转语音」设置中把首选引擎选为 **Talkify**。
-
-也可以手动进入：**系统设置 → 无障碍 / 辅助功能 → 文字转语音输出 → 首选引擎 → Talkify**（不同品牌手机路径略有差异）。
-
-  </Step>
-  <Step>
-
-### 确认生效
-
-回到 Talkify，顶部横幅消失即表示设置成功。此时任意支持朗读的应用都会调用 Talkify。
-
-  </Step>
-</Steps>
-
-<div className="my-8 grid gap-6 sm:grid-cols-2">
-  <ShotNotification />
-  <ShotBackground />
-  <ShotSetup />
-  <ShotProviders />
-</div>
-
-<Callout type="warn" title="横幅一直不消失？">
-说明默认引擎还不是 Talkify。部分系统在切换引擎后会缓存在运行的朗读服务，重新打开阅读软件，或重启一次手机即可。
+<Callout type="tip" title="试听和正式朗读用的是不同设置">
+首页选声只影响试听。普通朗读用齿轮里保存的音色；开启「用于系统朗读」后，改用[沉浸式朗读方案](/docs/features/immersive)。
 </Callout>
-
-## 设为默认引擎之后
-
-- **单音色朗读**：阅读软件使用你在 Talkify 主界面选中的供应商与音色。
-- **沉浸式朗读**：如果在 Talkify 中开启了「用于系统朗读」的方案，阅读器请求会按方案分配旁白、对白与角色音色，详见[沉浸式朗读](/docs/features/immersive)。
-
-下一步：[在阅读软件中开始朗读](/docs/start/read)。

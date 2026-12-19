@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/Logo';
-import { ThemeToggle } from '@/components/ThemeToggle';
+import { ThemeSwitch } from 'fumadocs-ui/layouts/shared/slots/theme-switch';
 import { giteeUrl, githubUrl } from '@/lib/shared';
 import { cn } from '@/lib/cn';
 
@@ -13,6 +13,7 @@ const navLinks = [
   { href: '/docs/start/install', label: '下载安装' },
   { href: '/docs/features/immersive', label: '沉浸式朗读' },
   { href: '/docs/providers', label: '供应商' },
+  { href: '/docs/versions', label: '历史版本' },
   { href: '/docs/help/faq', label: '常见问题' },
 ];
 
@@ -42,7 +43,7 @@ export function SiteHeader() {
     <header className="tf-glass-strong sticky top-0 z-50 border-b border-fd-primary/20 shadow-[0_12px_36px_-22px_var(--tf-shadow-color)]">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-fd-primary/45 to-transparent" />
       <div
-        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 sm:px-8"
+        className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-3 min-[360px]:px-5 sm:px-8"
         style={{ paddingTop: 'env(safe-area-inset-top)' }}
       >
         <Link href="/" className="shrink-0" aria-label="Talkify 首页">
@@ -90,7 +91,7 @@ export function SiteHeader() {
             </svg>
             GitHub
           </a>
-          <ThemeToggle />
+          <ThemeSwitch mode="light-dark-system" aria-label="外观" role="group" />
           <button
             type="button"
             aria-label={open ? '关闭菜单' : '打开菜单'}

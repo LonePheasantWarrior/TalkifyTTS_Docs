@@ -3,7 +3,7 @@ import { Shot } from '@/components/Shot';
 import { WaveBars } from '@/components/WaveBars';
 import { RoleDemo } from '@/components/RoleDemo';
 import { HomeDownloadButton } from '@/components/HomeDownloadButton';
-import { giteeUrl } from '@/lib/shared';
+import { siteUrl } from '@/lib/site';
 import { getReleaseSnapshot } from '@/lib/release';
 import {
   formatBytes,
@@ -30,7 +30,7 @@ const steps = [
   {
     no: '01',
     title: '下载安装',
-    desc: '按手机架构选对安装包，几十秒装好。',
+    desc: '主流手机选 arm64-v8a，不确定选 universal。',
     href: '/docs/start/install',
     cta: '选择安装包',
   },
@@ -44,7 +44,7 @@ const steps = [
   {
     no: '03',
     title: '打开阅读软件开听',
-    desc: 'Azure 与本地模型免配置；其他供应商填入自己的 Key 即可。',
+    desc: '选择「系统 TTS」并点朗读。默认用 Azure，联网即可听。',
     href: '/docs/start/read',
     cta: '开始朗读',
   },
@@ -76,9 +76,7 @@ export default async function HomePage() {
       <section className="relative isolate">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[820px] overflow-hidden">
           <div className="tf-grid-bg absolute inset-0" />
-          <div className="absolute left-1/2 top-[-20rem] size-[42rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,hsl(70_90%_74%_/_0.72),hsl(68_90%_82%_/_0.35)_45%,transparent_70%)] dark:bg-[radial-gradient(circle,hsl(80_70%_40%_/_0.3),transparent_68%)]" />
-          <div className="absolute -left-24 top-20 size-[26rem] rounded-full bg-[radial-gradient(circle,hsl(158_78%_76%_/_0.62),transparent_68%)] blur-2xl animate-tf-blob dark:bg-[radial-gradient(circle,hsl(164_65%_36%_/_0.26),transparent_68%)]" />
-          <div className="absolute -right-20 top-8 size-[28rem] rounded-full bg-[radial-gradient(circle,hsl(36_97%_78%_/_0.62),transparent_68%)] blur-2xl animate-tf-blob [animation-delay:-7s] dark:bg-[radial-gradient(circle,hsl(34_75%_42%_/_0.24),transparent_68%)]" />
+          <div className="absolute left-1/2 top-[-22rem] size-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,hsl(72_100%_84%_/_0.46),hsl(70_98%_88%_/_0.2)_46%,transparent_70%)] dark:bg-[radial-gradient(circle,hsl(80_70%_40%_/_0.22),transparent_68%)]" />
         </div>
 
         <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pb-12 pt-8 sm:gap-14 sm:px-8 sm:pb-16 sm:pt-14 lg:grid-cols-[1.06fr_0.94fr] lg:gap-8 lg:pb-24 lg:pt-20">
@@ -91,38 +89,38 @@ export default async function HomePage() {
               {version ?? '最新版'} · Android 7.0+ · MIT 开源
             </div>
 
-            <h1 className="mt-5 text-[2.3rem] font-extrabold leading-[1.14] tracking-[-0.035em] text-fd-foreground sm:mt-6 sm:text-6xl sm:leading-[1.12]">
+            <h1 className="mt-5 text-[clamp(1.95rem,10vw,2.3rem)] font-extrabold leading-[1.14] tracking-[-0.035em] text-fd-foreground sm:mt-6 sm:text-6xl sm:leading-[1.12]">
               把大模型的声音
               <br />
               装进<span className="tf-mark">你的阅读软件</span>
             </h1>
 
             <p className="mt-5 max-w-xl text-[0.98rem] leading-[1.8] text-fd-muted-foreground sm:mt-6 sm:text-[1.05rem] sm:leading-relaxed">
-              Talkify 是一款 Android 系统级 TTS 引擎。安装一次，即可在开源阅读、Google Play 图书等任意支持朗读的应用中，用
+              把 Talkify 设为 Android 默认语音引擎，让支持系统朗读的阅读软件用上
               <span className="font-semibold text-fd-foreground"> 10 家云端语音服务 </span>
-              与本地离线音色开口说话。
+              和本地离线音色。默认 Azure，联网就能听。
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5 sm:mt-8 sm:gap-3">
-              <Link
-                href="/docs"
-                className="group inline-flex h-11 items-center gap-2 rounded-full bg-brand-olive px-5 text-[0.93rem] font-semibold text-[hsl(68_60%_94%)] shadow-lg shadow-brand-olive/25 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-olive/30 sm:h-12 sm:px-6 sm:text-[0.95rem] dark:bg-brand-lime dark:text-brand-ink dark:shadow-brand-lime/15"
-              >
-                打开用户手册
-                <span className="transition group-hover:translate-x-0.5">→</span>
-              </Link>
               <HomeDownloadButton
                 release={release}
                 ariaLabel="打开下载引导，选择设备类型与下载线路"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-fd-border/80 bg-fd-background/70 px-5 text-[0.93rem] font-semibold text-fd-foreground backdrop-blur-md transition hover:-translate-y-0.5 hover:border-fd-primary/40 sm:h-12 sm:px-6 sm:text-[0.95rem]"
+                className="group inline-flex h-11 items-center gap-2 rounded-full bg-brand-olive px-5 text-[0.93rem] font-semibold text-[hsl(68_60%_94%)] shadow-lg shadow-brand-olive/25 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-olive/30 sm:h-12 sm:px-6 sm:text-[0.95rem] dark:bg-brand-lime dark:text-brand-ink dark:shadow-brand-lime/15"
               >
                 <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16" />
                 </svg>
                 下载 APK
               </HomeDownloadButton>
+              <Link
+                href="/docs"
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-fd-border/80 bg-fd-background/70 px-5 text-[0.93rem] font-semibold text-fd-foreground backdrop-blur-md transition hover:-translate-y-0.5 hover:border-fd-primary/40 sm:h-12 sm:px-6 sm:text-[0.95rem]"
+              >
+                用户手册
+                <span className="transition group-hover:translate-x-0.5">→</span>
+              </Link>
               <a
-                href={giteeUrl}
+                href={siteUrl.giteeReleases}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-11 items-center px-2 text-sm font-medium text-fd-muted-foreground transition hover:text-fd-foreground sm:px-3"
@@ -131,7 +129,7 @@ export default async function HomePage() {
               </a>
             </div>
 
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.72rem] text-fd-muted-foreground sm:text-xs">
+            <div className="mt-2.5 hidden flex-wrap items-center sm:flex gap-x-3 gap-y-1 text-[0.72rem] text-fd-muted-foreground sm:text-xs">
               {primaryDownload && (
                 <span className="break-all font-mono font-semibold text-fd-foreground/75">
                   {primaryDownload.name}
@@ -141,9 +139,15 @@ export default async function HomePage() {
               {giteeVersion && giteeVersion !== version && (
                 <span>Gitee 国内镜像已同步 {giteeVersion}</span>
               )}
+              <Link
+                href="/docs/versions"
+                className="font-medium text-brand-olive underline decoration-dotted underline-offset-2 transition hover:decoration-solid dark:text-brand-lime"
+              >
+                历史版本 →
+              </Link>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.82rem] text-fd-muted-foreground sm:mt-9 sm:gap-x-6">
+            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.82rem] text-fd-muted-foreground sm:mt-9 sm:gap-x-6">
               <span className="inline-flex items-center gap-2">
                 <strong className="text-base font-bold text-fd-foreground">
                   {totalDownloads ?? '—'}
@@ -155,8 +159,8 @@ export default async function HomePage() {
                 <strong className="text-base font-bold text-fd-foreground">11</strong> 种声音来源
               </span>
               <span className="hidden h-3 w-px bg-fd-border sm:block" />
-              <span className="inline-flex items-center gap-2">
-                <strong className="text-base font-bold text-fd-foreground">0</strong> 配置开箱即用
+              <span className="hidden items-center gap-2 sm:inline-flex">
+                Azure 免密钥
               </span>
             </div>
           </div>
@@ -176,7 +180,7 @@ export default async function HomePage() {
             </div>
 
             {/* 悬浮卡片：免 Key */}
-            <div className="tf-glass-strong absolute -left-2 top-14 hidden rounded-2xl border border-fd-border/65 px-3.5 py-3 shadow-xl shadow-[color:var(--tf-shadow-color)] sm:block sm:-left-6 lg:-left-10">
+            <div className="tf-glass-strong absolute -left-2 -top-2 hidden rounded-2xl border border-fd-border/65 px-3.5 py-3 shadow-xl shadow-[color:var(--tf-shadow-color)] sm:block sm:-left-6 lg:-left-10">
               <div className="flex items-center gap-2.5">
                 <span className="grid size-8 place-items-center rounded-xl tf-lime-pill text-brand-ink">
                   <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -235,14 +239,14 @@ export default async function HomePage() {
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <div className="relative overflow-hidden rounded-3xl border border-fd-primary/20 bg-fd-card/55 shadow-[0_24px_54px_-36px_var(--tf-shadow-color)] backdrop-blur-xl">
             <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fd-primary/55 to-transparent" />
-            <div aria-hidden className="pointer-events-none absolute -left-16 -top-20 size-52 rounded-full bg-[radial-gradient(circle,hsl(72_90%_72%_/_0.45),transparent_68%)] blur-2xl dark:bg-[radial-gradient(circle,hsl(76_65%_40%_/_0.22),transparent_68%)]" />
-            <div aria-hidden className="pointer-events-none absolute -bottom-24 -right-12 size-52 rounded-full bg-[radial-gradient(circle,hsl(164_75%_72%_/_0.35),transparent_68%)] blur-2xl dark:bg-[radial-gradient(circle,hsl(170_60%_40%_/_0.2),transparent_68%)]" />
+            <div aria-hidden className="pointer-events-none absolute -left-16 -top-20 size-52 rounded-full bg-[radial-gradient(circle,hsl(72_90%_72%_/_0.45),transparent_68%)] dark:bg-[radial-gradient(circle,hsl(76_65%_40%_/_0.22),transparent_68%)]" />
+            <div aria-hidden className="pointer-events-none absolute -bottom-24 -right-12 size-52 rounded-full bg-[radial-gradient(circle,hsl(164_75%_72%_/_0.35),transparent_68%)] dark:bg-[radial-gradient(circle,hsl(170_60%_40%_/_0.2),transparent_68%)]" />
             <div className="relative grid grid-cols-2 gap-px bg-fd-border/45 lg:grid-cols-4">
             {[
               { value: '10 家', label: '云端语音服务', sub: '国内直连 / 海外可选' },
               { value: '43 种', label: 'Azure 免 Key 音色', sub: '安装即可直接朗读' },
               { value: '12 种', label: '本地离线音色', sub: 'ZipVoice · 不上传文本' },
-              { value: '3 种', label: '沉浸式朗读声部', sub: '旁白 / 对白 / 自定义角色' },
+              { value: '3 种', label: '沉浸式朗读声部', sub: '旁白 / 对白 / 应答' },
             ].map((s) => (
               <div key={s.label} className="bg-fd-card/45 px-4 py-5 backdrop-blur-md transition hover:bg-fd-card/75 sm:px-7 sm:py-6">
                 <div className="bg-gradient-to-br from-brand-olive via-[hsl(150_58%_34%)] to-[hsl(76_72%_40%)] bg-clip-text text-2xl font-extrabold tracking-tight text-transparent dark:from-brand-lime dark:via-lime-200 dark:to-emerald-300 sm:text-3xl">{s.value}</div>
@@ -265,7 +269,7 @@ export default async function HomePage() {
             而是<span className="tf-underline-grad">声音引擎</span>
           </h2>
           <p className="mt-4 text-[0.95rem] leading-relaxed text-fd-muted-foreground sm:text-[1rem]">
-            换掉系统自带的机械音。Talkify 接管 Android 的文字转语音通道，所有支持朗读的应用立即升级。
+            照常用你喜欢的阅读软件，选择「系统 TTS」即可。仅支持自带声音的应用无法使用 Talkify。
           </p>
         </div>
 
@@ -279,7 +283,7 @@ export default async function HomePage() {
             </div>
             <h3 className="relative mt-5 text-lg font-bold text-fd-foreground">开箱即用</h3>
             <p className="relative mt-2 text-sm leading-relaxed text-fd-muted-foreground">
-              Azure 43 种音色无需 API Key，本地模型下载即用。装完不用折腾任何配置。
+              默认使用 Azure，43 种音色免密钥，联网即可听。想离线听，先下载本地模型。
             </p>
             <div className="relative mt-5 flex items-end gap-3 text-brand-olive/70 dark:text-brand-lime/70">
               <WaveBars count={14} className="h-9" barClassName="w-[3px]" />
@@ -409,7 +413,7 @@ export default async function HomePage() {
                 各说各的
               </h2>
               <p className="mt-4 text-[0.93rem] leading-relaxed text-white/65 sm:text-[0.97rem]">
-                把原文粘进来，Talkify 在本地完成分段与归属，不调用额外的大模型，也不会吞掉任何一个字。
+                在应用里粘贴原文，Talkify 会在本地划分声部。给人物绑定音色，跨段也能保持同一个声音。
               </p>
               <ul className="mt-6 space-y-3 text-sm text-white/80">
                 <li className="flex gap-2.5">
@@ -481,8 +485,8 @@ export default async function HomePage() {
         <div className="tf-surface mt-10 grid items-center gap-8 rounded-[2rem] p-5 sm:mt-14 sm:gap-10 sm:rounded-[2.5rem] sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
           <Shot
             src="/screenshots/app/home.webp"
-            alt="Talkify 主界面：当前模型、音色试听与声音选择"
-            caption="主界面：切换模型、输入文本、挑选音色即可试听"
+            alt="Talkify 主界面：当前供应商、音色试听与默认音色"
+            caption="主界面：切换供应商、输入文本、挑选默认音色即可试听"
             className="relative max-w-[230px] sm:max-w-[250px]"
           />
           <div className="relative">
@@ -492,11 +496,11 @@ export default async function HomePage() {
               挑个喜欢的声音，点播放
             </h3>
             <p className="mt-4 text-[0.93rem] leading-[1.8] text-fd-muted-foreground sm:text-[0.97rem] sm:leading-relaxed">
-              顶部卡片显示当前模型，点进去就能切换供应商；中间输入想试听的文本，下面选中音色点「播放」。右下角的耳机按钮进入沉浸式朗读，齿轮按钮修改当前供应商配置。
+              顶部卡片显示当前供应商，点进去就能切换；中间输入想试听的文本，下面选中音色点「播放」。右下角的耳机按钮进入沉浸式朗读，齿轮按钮修改当前供应商配置。
             </p>
             <div className="mt-6 grid gap-2.5 sm:grid-cols-2 sm:gap-3">
               {[
-                { t: '当前模型', d: '快速切换 11 种声音来源', href: '/docs/providers' },
+                { t: '当前供应商', d: '快速切换 11 种声音来源', href: '/docs/providers' },
                 { t: '音色试听', d: '先听再选，输入任意文本试试效果', href: '/docs/features/preview' },
                 { t: '风格指令', d: '自然语言控制语气，支持导演模式', href: '/docs/features/style' },
                 { t: '沉浸式朗读', d: '旁白、对白、角色分别配音', href: '/docs/features/immersive' },
@@ -523,7 +527,7 @@ export default async function HomePage() {
             11 种声音来源，随时切换
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[0.93rem] leading-relaxed text-fd-muted-foreground sm:text-[0.97rem]">
-            国内供应商直连即用，海外供应商支持 HTTP / SOCKS 代理与自定义 API 地址。音色、价格、风格各不相同，选最顺耳的那个。
+            先用免密钥的 Azure 试听。其他云端服务需自备凭据，点供应商查看配置步骤。
           </p>
         </div>
 

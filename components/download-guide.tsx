@@ -51,8 +51,8 @@ export const DEVICE_OPTIONS: DeviceOption[] = [
     id: 'universal',
     abi: 'universal',
     label: '不确定',
-    hint: '全架构通用包，体积更大',
-    detail: '包含全部架构的代码，任何设备都能安装，只是安装包会更大一些。',
+    hint: '通用安装包，体积更大',
+    detail: '包含 arm64-v8a、armeabi-v7a 和 x86_64 三种架构，适合不确定设备架构时下载。',
   },
 ];
 

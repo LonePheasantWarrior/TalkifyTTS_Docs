@@ -12,8 +12,10 @@ import {
   ShotBackground,
   ShotSetup,
   ShotProviders,
+  ShotConfigAzure,
   ShotImmersive,
   ShotImmersiveAdvanced,
+  ShotImmersiveMore,
   ShotAbout,
   ShotKeyAliyun,
   ShotKeyVolcengine,
@@ -24,6 +26,7 @@ import {
   ShotKeyElevenLabs,
 } from '@/components/shots';
 import { AbiPicker } from '@/components/AbiPicker';
+import { ReleaseHistory } from '@/components/ReleaseHistory';
 import { RoleDemo } from '@/components/RoleDemo';
 import { WaveBars } from '@/components/WaveBars';
 import { MdxTable } from '@/components/MdxTable';
@@ -47,8 +50,10 @@ export function getMDXComponents(components?: MDXComponents) {
     ShotBackground,
     ShotSetup,
     ShotProviders,
+    ShotConfigAzure,
     ShotImmersive,
     ShotImmersiveAdvanced,
+    ShotImmersiveMore,
     ShotAbout,
     ShotKeyAliyun,
     ShotKeyVolcengine,
@@ -58,6 +63,7 @@ export function getMDXComponents(components?: MDXComponents) {
     ShotKeyFishAudio,
     ShotKeyElevenLabs,
     AbiPicker,
+    ReleaseHistory,
     RoleDemo,
     WaveBars,
     ...components,

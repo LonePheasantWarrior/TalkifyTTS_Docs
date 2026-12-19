@@ -11,7 +11,7 @@ export function Provider({ children }: { children: ReactNode }) {
     <RootProvider
       i18n={i18nProvider(translations)}
       search={{ SearchDialog }}
-      theme={{ defaultTheme: 'light', attribute: 'class' }}
+      theme={{ defaultTheme: 'system', enableSystem: true, attribute: 'class' }}
     >
       {children}
     </RootProvider>

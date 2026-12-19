@@ -50,6 +50,7 @@ NEXT_PUBLIC_BASE_PATH=/TalkifyTTS npm run build
 | `content/docs/start/` | 下载安装、首次启动、在阅读软件中朗读 |
 | `content/docs/features/` | 音色试听、风格指令、沉浸式朗读（`local.mdx` 为旧地址保留的跳转说明页） |
 | `content/docs/providers/` | 供应商总览与各家独立配置页（Azure、阿里云百炼、火山引擎、腾讯云、MiniMax、小米 MiMo、OpenAI、Google Gemini、Fish Audio、ElevenLabs、本地离线模型） |
+| `content/docs/versions.mdx` | 历史版本：全部版本的更新内容、版本号与安装包下载（数据由 `ReleaseHistory` 构建时自动同步） |
 | `content/docs/help/` | 常见问题、故障排查 |
 | `content/docs/about.mdx` | 项目、隐私、更新与反馈 |
 | `components/landing/` | 首页与文档侧栏自定义组件 |
@@ -61,8 +62,9 @@ NEXT_PUBLIC_BASE_PATH=/TalkifyTTS npm run build
 | `components/AbiPicker.tsx` / `AbiPickerClient.tsx` | 文档页安装包架构选择器（服务端注入发布数据，客户端交互） |
 | `components/download-guide.tsx` | 设备选项、推荐下载卡片、下载线路弹窗与首页下载引导弹窗（文档页与首页共用） |
 | `components/HomeDownloadButton.tsx` | 首页「下载 APK」按钮：打开与文档页同源的下载引导 |
+| `components/ReleaseHistory.tsx` / `ReleaseHistoryClient.tsx` | 历史版本时间线（服务端取数 + 客户端搜索、逐步展开、按架构/线路下载） |
 | `components/RoleDemo.tsx` | 沉浸式朗读交互演示 |
-| `lib/release.ts` / `lib/release-types.ts` | 构建时拉取 GitHub / Gitee Releases 数据（版本、APK 文件名、体积、下载次数）并提供纯格式化工具 |
+| `lib/release.ts` / `lib/release-types.ts` | 构建时拉取 GitHub / Gitee Releases 数据（最新版本、APK 文件名、体积、下载次数、历史版本与更新说明）并提供纯格式化工具 |
 | `lib/shared.ts` | 站点常量、链接与资源前缀 |
 | `app/sitemap.ts` / `app/robots.ts` | 静态导出的站点地图与爬虫规则 |
 
@@ -79,14 +81,18 @@ cwebp -resize 1500 0 -q 78 新截图.png -o public/screenshots/provider/key-aliy
 
 | 文件名 | 截取内容 | 用在哪 |
 |:---|:---|:---|
-| `home.webp` | 主界面（当前模型、文本输入、声音选择、播放） | 首页、音色试听 |
-| `default-provider.webp` | 首页顶部「设为默认供应商」横幅 | 首次启动与系统接入 |
-| `providers.webp` | 供应商选择弹窗（10 家云端服务与本地模型） | 首次启动与系统接入 |
+| `home.webp` | 主界面（当前供应商、文本输入、选择音色、播放） | 首页、音色试听 |
+| `config-azure.webp` | Azure 配置编辑页（默认音色、高级设置、保存配置） | 供应商总览通用配置流程 |
+| `default-provider.webp` | 首页顶部「设为默认朗读引擎」横幅 | 首次启动与系统接入 |
+| `providers.webp` | 供应商选择弹窗（10 家云端服务与本地模型，完整一屏） | 首次启动与系统接入、供应商总览 |
 | `permission-notification.webp` | 通知权限申请弹窗 | 首次启动与系统接入 |
 | `permission-background.webp` | 允许后台运行权限申请弹窗 | 首次启动与系统接入 |
 | `immersive.webp` | 沉浸式朗读「听感」页（旁白/对白/应答音色与试听段落） | 沉浸式朗读 |
-| `immersive-advanced.webp` | 沉浸式朗读「进阶设置」页（方案名称、供应商、基础音色） | 沉浸式朗读 |
-| `about.webp` | 关于页 | 关于 Talkify |
+| `immersive-advanced.webp` | 沉浸式朗读「进阶设置」页（用于系统朗读、方案、音色分配） | 沉浸式朗读 |
+| `immersive-more.webp` | 进阶设置下半部分（人物配音、台词符号） | 沉浸式朗读 · 人物配音与别名 |
+| `about.webp` | 关于页（版本、更新、用户手册、开源仓库、隐私与打赏） | 关于 Talkify |
+
+> 应用截图来自真机 1220×2656 截图，统一用 `cwebp -resize 720 0 -q 78` 转为 WebP。`providers.webp`、`immersive-advanced.webp`、`immersive-more.webp`、`about.webp` 在截取时临时使用了较低的显示密度（`wm density 420`）以在一屏内展示完整内容，截完恢复 `wm density reset`。
 
 ### 控制台截图（`public/screenshots/provider/`）
 
