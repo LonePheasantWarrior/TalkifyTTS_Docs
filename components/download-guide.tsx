@@ -421,7 +421,6 @@ export function DownloadModal({
   subtitle,
   leading,
   children,
-  footer,
 }: {
   open: boolean;
   onClose: () => void;
@@ -430,7 +429,6 @@ export function DownloadModal({
   subtitle?: ReactNode;
   leading?: ReactNode;
   children: ReactNode | ((close: () => void) => ReactNode);
-  footer?: ReactNode;
 }) {
   const [mounted, setMounted] = useState(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -522,20 +520,11 @@ export function DownloadModal({
         </div>
 
         <div
-        className="overflow-y-auto overscroll-contain px-4 pb-5 sm:px-6"
-        style={{ paddingBottom: footer ? undefined : 'max(1.25rem, env(safe-area-inset-bottom))' }}
-      >
+          className="overflow-y-auto overscroll-contain px-4 pb-5 sm:px-6"
+          style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom))' }}
+        >
           {typeof children === 'function' ? children(close) : children}
         </div>
-
-        {footer && (
-          <div
-            className="border-t border-fd-border/70 bg-fd-muted/20 px-5 pt-3.5 text-[0.7rem] leading-relaxed text-fd-muted-foreground sm:px-7"
-            style={{ paddingBottom: 'max(0.875rem, env(safe-area-inset-bottom))' }}
-          >
-            {footer}
-          </div>
-        )}
       </div>
     </div>,
     document.body,
@@ -557,7 +546,6 @@ export function DownloadRouteDialog({
   returnFocusRef: RefObject<HTMLButtonElement | null>;
 }) {
   const { asset: cardAsset } = resolveRecommended(release, selected.abi);
-  const version = versionLabel(primaryChannel(release)?.version);
   const versionMismatch =
     release.github && release.gitee && release.github.version !== release.gitee.version;
 
@@ -568,12 +556,6 @@ export function DownloadRouteDialog({
       returnFocusRef={returnFocusRef}
       title="选择下载线路"
       subtitle={cardAsset?.name ?? selected.abi}
-      footer={
-        <>
-          点击任一线路即开始下载 APK；下载次数为 GitHub 平台公开统计（Gitee 暂未提供）。
-          {version && <span className="sr-only">最新版本 {version}</span>}
-        </>
-      }
     >
       {(close) => (
         <>
@@ -618,7 +600,6 @@ export function DownloadGuideDialog({
       returnFocusRef={returnFocusRef}
       title="选择设备与下载线路"
       subtitle={asset?.name ?? selected.abi}
-      footer="点击线路即开始下载 APK；下载次数为 GitHub 平台公开统计（Gitee 暂未提供）。"
     >
       {(close) => (
         <div className="grid gap-4">
