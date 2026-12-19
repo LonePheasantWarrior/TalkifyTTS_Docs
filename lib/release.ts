@@ -16,10 +16,12 @@ import {
  * 构建时从 GitHub / Gitee 的发布接口拉取最新版本、APK 产物与下载次数。
  * 站点是纯静态导出，所以这里只在构建阶段运行一次（同一次构建内共享同一个 Promise）。
  * 任一平台请求失败时降级为只用另一平台，不影响构建。
+ * 版本号、文件名与下载链接一律来自接口，禁止在源码里写死任何具体版本。
  */
 
 const REQUEST_TIMEOUT_MS = 8_000;
 const MAX_GITHUB_PAGES = 10;
+const MAX_GITEE_PAGES = 10;
 const USER_AGENT = 'TalkifyTTS-Docs/1.0 (+https://talkify.private-cloud.site)';
 
 const GITHUB_API = `https://api.github.com/repos/${gitConfig.user}/${gitConfig.repo}`;
@@ -56,6 +58,7 @@ type GiteeReleaseRaw = {
   id?: number;
   tag_name?: string;
   created_at?: string | null;
+  prerelease?: boolean;
   assets?: GiteeAssetRaw[];
 };
 
@@ -170,11 +173,34 @@ function getGithubReleaseList(headers: Record<string, string>): Promise<GithubRe
 
 let giteeReleasesPromise: Promise<GiteeReleaseRaw[]> | null = null;
 
-/** 同一次构建内 Gitee Release 列表只拉取一次，用于给历史版本补充国内直链 */
+async function fetchGiteeReleaseList(): Promise<GiteeReleaseRaw[]> {
+  const releases: GiteeReleaseRaw[] = [];
+  const seenIds = new Set<number>();
+
+  // Gitee 列表不保证按时间倒序，不能只取第一页，否则版本较多时会漏掉最新发布
+  for (let page = 1; page <= MAX_GITEE_PAGES; page += 1) {
+    const { data } = await fetchJson<GiteeReleaseRaw[]>(`${GITEE_API}/releases?per_page=100&page=${page}`);
+    if (!Array.isArray(data) || data.length === 0) break;
+
+    let added = 0;
+    for (const release of data) {
+      if (typeof release.id === 'number') {
+        if (seenIds.has(release.id)) continue;
+        seenIds.add(release.id);
+      }
+      releases.push(release);
+      added += 1;
+    }
+
+    if (data.length < 100 || added === 0) break;
+  }
+
+  return releases;
+}
+
+/** 同一次构建内 Gitee Release 列表只拉取一次（最新版本与历史版本共用） */
 function getGiteeReleaseList(): Promise<GiteeReleaseRaw[]> {
-  giteeReleasesPromise ??= fetchJson<GiteeReleaseRaw[]>(`${GITEE_API}/releases?per_page=100`).then(
-    (result) => (Array.isArray(result.data) ? result.data : []),
-  );
+  giteeReleasesPromise ??= fetchGiteeReleaseList();
   giteeReleasesPromise.catch(() => {
     giteeReleasesPromise = null;
   });
@@ -221,7 +247,7 @@ async function fetchGithubChannel(): Promise<{
 
   let totalDownloads: number | null = null;
   if (listResult.status === 'fulfilled') {
-    // 早期版本的 APK 文件名不含架构后缀（如 Talkify-release_1.0.28.apk），
+    // 早期版本的 APK 文件名不含架构后缀（如 Talkify-release_<build>.apk），
     // 累计下载按全部发布产物计，不能套用架构解析。
     totalDownloads = releases.reduce((total, release) => {
       if (release.draft) return total;
@@ -238,12 +264,49 @@ async function fetchGithubChannel(): Promise<{
   return { channel, totalDownloads };
 }
 
+function isVersionTag(tag: string): boolean {
+  return /^v?\d+(?:\.\d+)*$/i.test(tag.trim());
+}
+
+function hasUsableApkAsset(release: GiteeReleaseRaw): boolean {
+  return (release.assets ?? []).some((asset) => asset.name && parseAbiFromAssetName(asset.name) != null);
+}
+
+/**
+ * Gitee 的 /releases/latest 不保证返回真正的版本发布（仓库里的占位发布 tag 为 "GitHub" 时
+ * 会被当成最新），列表顺序也不可靠。这里从完整列表中自行挑选：只考虑带可用 APK 的正式发布，
+ * 优先版本号标签并按版本号倒序，其次按创建时间倒序。
+ */
+function pickLatestGiteeRelease(releases: GiteeReleaseRaw[]): GiteeReleaseRaw | null {
+  const withApk = releases.filter(
+    (release) =>
+      typeof release.tag_name === 'string' && release.tag_name.trim() !== '' && hasUsableApkAsset(release),
+  );
+  const stable = withApk.filter((release) => !release.prerelease);
+  const candidates = stable.length > 0 ? stable : withApk;
+  if (candidates.length === 0) return null;
+
+  return [...candidates].sort((a, b) => {
+    const tagA = a.tag_name!.trim();
+    const tagB = b.tag_name!.trim();
+    const versionLikeA = isVersionTag(tagA);
+    const versionLikeB = isVersionTag(tagB);
+    if (versionLikeA !== versionLikeB) return versionLikeA ? -1 : 1;
+    if (versionLikeA && versionLikeB) {
+      const byVersion = compareVersions(normalizeGiteeTag(tagB), normalizeGiteeTag(tagA));
+      if (byVersion !== 0) return byVersion;
+    }
+    return (b.created_at ?? '').localeCompare(a.created_at ?? '');
+  })[0];
+}
+
 async function fetchGiteeChannel(): Promise<ReleaseChannel | null> {
-  const { data: latest } = await fetchJson<GiteeReleaseRaw>(`${GITEE_API}/releases/latest`);
+  // 不走 /releases/latest：复用完整发布列表，从中筛选真正的版本发布
+  const latest = pickLatestGiteeRelease(await getGiteeReleaseList());
   if (!latest?.tag_name) return null;
 
-  const tag = latest.tag_name;
-  // /releases/latest 的 assets 不带文件大小，attach_files 才有；拿不到时仍保留文件名与链接
+  const tag = latest.tag_name.trim();
+  // 列表里的 assets 不带文件大小，attach_files 才有；拿不到时仍保留文件名与链接
   let files: GiteeAssetRaw[] = Array.isArray(latest.assets) ? latest.assets : [];
   if (typeof latest.id === 'number') {
     try {
@@ -256,7 +319,7 @@ async function fetchGiteeChannel(): Promise<ReleaseChannel | null> {
 
   return {
     source: 'gitee',
-    version: tag.replace(/^v/i, ''),
+    version: normalizeGiteeTag(tag),
     publishedAt: latest.created_at ?? null,
     releaseUrl: `${giteeUrl}/releases/tag/${encodeURIComponent(tag)}`,
     assets: normalizeAssets(files, false),

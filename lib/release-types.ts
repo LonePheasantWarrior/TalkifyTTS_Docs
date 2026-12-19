@@ -11,7 +11,7 @@ export type ReleaseSource = 'github' | 'gitee';
 
 export type ReleaseAsset = {
   abi: AbiKey;
-  /** 仓库发布页中的真实文件名，例如 Talkify-v1.1.1-arm64-v8a.apk */
+  /** 仓库发布页中的真实文件名，例如 Talkify-v<version>-arm64-v8a.apk */
   name: string;
   size: number | null;
   url: string;
@@ -21,7 +21,7 @@ export type ReleaseAsset = {
 
 export type ReleaseChannel = {
   source: ReleaseSource;
-  /** 去掉前导 v 的版本号，例如 1.1.1 */
+  /** 去掉前导 v 的版本号，例如 <version> */
   version: string;
   publishedAt: string | null;
   releaseUrl: string;
@@ -73,7 +73,7 @@ export function formatBytes(bytes: number | null | undefined): string | null {
 }
 
 export type ReleaseHistoryAsset = {
-  /** 发布页中的真实文件名，如 Talkify-v1.1.2-arm64-v8a.apk */
+  /** 发布页中的真实文件名，如 Talkify-v<version>-arm64-v8a.apk */
   name: string;
   /** 旧版单包发布物没有架构后缀，此时为 null */
   abi: AbiKey | null;
@@ -91,7 +91,7 @@ export type ReleaseHistoryBlock = {
 };
 
 export type ReleaseHistoryEntry = {
-  /** 去掉前导 v 的版本号，如 1.1.2 */
+  /** 去掉前导 v 的版本号，如 <version> */
   version: string;
   tag: string;
   publishedAt: string | null;
