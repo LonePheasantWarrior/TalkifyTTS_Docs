@@ -36,7 +36,7 @@ NEXT_PUBLIC_BASE_PATH=/TalkifyTTS npm run build
 1. 在腾讯云 DNSPod 为 `private-cloud.site` 添加记录：主机记录 `talkify`，类型 `CNAME`，记录值 `lonepheasantwarrior.github.io`。
 2. 打开仓库 **Settings → Pages → Build and deployment**，把 Source 设为 **GitHub Actions**。
 3. 在 **Settings → Pages → Custom domain** 填入 `talkify.private-cloud.site` 并保存（若 DNS 已生效通常无需手动填写，`public/CNAME` 会在部署时生效）；证书签发后勾选 **Enforce HTTPS**。
-4. 推送到 `main` 即自动构建并发布。首页和安装页通过 GitHub Releases 的 `/latest` 接口检查正式版，站内共享一分钟缓存。历史版本页单独请求发布列表。每 6 小时重建一次，刷新 Gitee 镜像、首页和安装页的累计下载量，并为无法访问 GitHub API 的用户提供静态快照。
+4. 推送到 `main` 即自动构建并发布。首页和安装页分别查询 GitHub 最新正式版与 Gitee 发布列表，同一页面会话内各自一分钟内只检查一次。Gitee 仅在缺少安装包大小时补查附件。历史版本页按版本号和文件名匹配两个平台的下载链接。每 6 小时重建一次，刷新累计下载量和接口不可用时的静态快照。
 
 本地以子路径方式预览项目页时仍可手动设置 `NEXT_PUBLIC_BASE_PATH=/TalkifyTTS_Docs npm run build`。
 

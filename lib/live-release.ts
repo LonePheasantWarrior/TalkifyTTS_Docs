@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { useGitee, refreshGitee } from './live-gitee';
 import { GITHUB_API, githubChannel } from './release-data';
 import type { ReleaseChannel, ReleaseSnapshot } from './release-types';
 
@@ -19,7 +20,12 @@ export async function fetchReleases(path: string, signal: AbortSignal) {
 }
 
 // 首页多个入口共享结果。只在进入页面、回到前台或打开下载时检查，不轮询。
-export async function refreshLatest() {
+export function refreshLatest() {
+  void refreshGithub();
+  void refreshGitee();
+}
+
+async function refreshGithub() {
   if (document.hidden || Date.now() < nextCheck) return;
   nextCheck = Date.now() + 60_000;
 
@@ -38,20 +44,21 @@ export async function refreshLatest() {
 function subscribe(notify: () => void) {
   listeners.add(notify);
   if (listeners.size === 1) {
-    document.addEventListener('visibilitychange', refreshLatest);
-    window.addEventListener('online', refreshLatest);
-    void refreshLatest();
+    document.addEventListener('visibilitychange', refreshGithub);
+    window.addEventListener('online', refreshGithub);
+    void refreshGithub();
   }
   return () => {
     listeners.delete(notify);
     if (!listeners.size) {
-      document.removeEventListener('visibilitychange', refreshLatest);
-      window.removeEventListener('online', refreshLatest);
+      document.removeEventListener('visibilitychange', refreshGithub);
+      window.removeEventListener('online', refreshGithub);
     }
   };
 }
 
 export function useLiveRelease(initial: ReleaseSnapshot): ReleaseSnapshot {
   const github = useSyncExternalStore(subscribe, () => latest, () => null);
-  return github ? { ...initial, github } : initial;
+  const gitee = useGitee(initial.gitee)?.channel;
+  return { ...initial, github: github ?? initial.github, gitee: gitee ?? initial.gitee };
 }

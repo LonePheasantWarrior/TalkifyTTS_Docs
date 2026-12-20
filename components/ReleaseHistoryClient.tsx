@@ -1,5 +1,6 @@
 'use client';
 
+import { useGitee } from '@/lib/live-gitee';
 import { fetchReleases } from '@/lib/live-release';
 import { buildReleaseHistory, type GithubReleaseRaw } from '@/lib/release-data';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
@@ -365,7 +366,20 @@ export function ReleaseHistoryClient({ history: initial }: { history: ReleaseHis
 
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
-  const { entries, totalDownloads, giteeMirroredVersions } = history;
+  const mirrors = useGitee()?.mirrors;
+  const entries = useMemo(() => {
+    if (!mirrors) return history.entries;
+    return history.entries.map((entry) => {
+      const files = mirrors.get(entry.version);
+      const assets = entry.assets.map((asset) => ({
+        ...asset,
+        giteeUrl: files?.get(asset.name) ?? null,
+      }));
+      return { ...entry, assets, mirroredOnGitee: assets.some((asset) => asset.giteeUrl) };
+    });
+  }, [history.entries, mirrors]);
+  const totalDownloads = history.totalDownloads;
+  const giteeMirroredVersions = entries.filter((entry) => entry.mirroredOnGitee).length;
 
   const normalizedQuery = query.trim().toLowerCase();
   const searching = normalizedQuery.length > 0;
