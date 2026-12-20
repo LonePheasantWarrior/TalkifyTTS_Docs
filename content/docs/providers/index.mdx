@@ -24,8 +24,8 @@ description: 11 种声音来源，一张表看懂怎么选、怎么配。
 | [小米 MiMo](/docs/providers/xiaomi) | `mimo-v2.5-tts` | 9 种 | OpenAI 兼容，支持风格指令 | API Key |
 | [Google Gemini](/docs/providers/google) | `gemini-3.8-flash-lite-tts` | 30 种 | 100+ 语言，行内表演标签 | API Key（无法直连时可配置代理） |
 | [OpenAI](/docs/providers/openai) | `gpt-4o-mini-tts` | 13 种 | 风格指令、自定义声音 ID、兼容第三方转接 | API Key |
-| [Fish Audio](/docs/providers/fishaudio) | `s3-pro-free` | 在线音色库 | 在线搜索公共与工作区音色，默认模型可用免费额度 | API Key |
-| [ElevenLabs](/docs/providers/elevenlabs) | `eleven_v4_turbo` | 在线音色库 | 搜索账户可用音色，支持语言筛选 | API Key |
+| [Fish Audio](/docs/providers/fishaudio) | `s3-pro-free` | 在线音色库 | 搜索公共与工作区音色，可自定义 API 地址与模型 ID | API Key |
+| [ElevenLabs](/docs/providers/elevenlabs) | `eleven_v4_turbo` | 在线音色库 | 搜索账户可用音色，支持语言筛选，可自定义 API 地址与模型 ID | API Key |
 | [本地离线模型](/docs/providers/local) | `zipvoice_distill` | 12 种 | 离线、免费、文本不上传（备用选项，音质低于云端） | 下载约 200 MB 模型 |
 
 ## 去哪里申请密钥
@@ -80,7 +80,7 @@ description: 11 种声音来源，一张表看懂怎么选、怎么配。
 
 ### 保存配置
 
-点击「保存配置」。回到主界面，点「播放」试听效果。
+点击「保存配置」。保存成功会提示「配置已保存」；未保存直接关闭配置页会先确认是否放弃修改。回到主界面，点「播放」试听效果。
 
   </Step>
 </Steps>
@@ -91,7 +91,8 @@ description: 11 种声音来源，一张表看懂怎么选、怎么配。
 
 <Callout type="info" title="凭据与高级设置">
 - API Key 等凭据只保存在本机应用私有存储中，不会上传到 Talkify 的服务器。
-- 高级设置里的 **API 地址**、**模型 ID** 留空即使用默认值。
+- 高级设置里的 **API 地址**、**模型 ID** 留空即使用默认值；Fish Audio 和 ElevenLabs 的模型 ID 在配置页直接选择或输入。
 - 自定义 API 地址必须使用 HTTPS（Azure、MiniMax、阿里云百炼使用 WSS）；填写 HTTP 明文地址会被拒绝。
+- Fish Audio、ElevenLabs 的 API 地址是音色搜索与合成共用的基础地址，无需附加接口路径。
 - 代理设置仅 Google Gemini、OpenAI 与 Fish Audio 提供，支持 HTTP 与 SOCKS。
 </Callout>
