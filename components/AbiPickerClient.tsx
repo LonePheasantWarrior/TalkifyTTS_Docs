@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { useLiveRelease, refreshLatest } from '@/lib/live-release';
 import { formatCount, primaryChannel, versionLabel, type ReleaseSnapshot } from '@/lib/release-types';
 import {
   DEVICE_OPTIONS,
@@ -10,7 +11,8 @@ import {
   type DeviceOption,
 } from '@/components/download-guide';
 
-export function AbiPickerClient({ release }: { release: ReleaseSnapshot }) {
+export function AbiPickerClient({ release: initial }: { release: ReleaseSnapshot }) {
+  const release = useLiveRelease(initial);
   const [selectedId, setSelectedId] = useState(DEVICE_OPTIONS[0].id);
   const [modalOpen, setModalOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -53,7 +55,10 @@ export function AbiPickerClient({ release }: { release: ReleaseSnapshot }) {
           release={release}
           selected={selected}
           triggerRef={triggerRef}
-          onOpenRoutes={() => setModalOpen(true)}
+          onOpenRoutes={() => {
+            refreshLatest();
+            setModalOpen(true);
+          }}
         />
       </div>
 

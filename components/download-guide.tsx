@@ -310,6 +310,12 @@ export function DownloadRouteList({
 
   return (
     <div className="grid gap-3">
+      {release.github && release.gitee && release.github.version !== release.gitee.version && (
+        <p className="rounded-xl bg-fd-muted/40 px-3.5 py-2.5 text-xs leading-relaxed text-fd-muted-foreground">
+          两条线路提供的版本不同。GitHub 提供 {versionLabel(release.github.version)}，Gitee 提供{' '}
+          {versionLabel(release.gitee.version)}。
+        </p>
+      )}
       {routes.map(({ route, channel, asset }) => {
         const routeVersion = versionLabel(channel?.version);
         const size = formatBytes(asset?.size);
@@ -376,7 +382,7 @@ export function DownloadRouteList({
             <span className="min-w-0 flex-1">
               <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <span className="text-sm font-bold text-fd-foreground">{route.name}</span>
-                {route.badge && (
+                {route.badge && (!release.github || channel?.version === release.github.version) && (
                   <span className="rounded-full bg-brand-lime-soft px-2 py-0.5 text-[0.62rem] font-bold text-brand-olive dark:bg-brand-lime/15 dark:text-brand-lime">
                     {route.badge}
                   </span>
@@ -546,8 +552,6 @@ export function DownloadRouteDialog({
   returnFocusRef: RefObject<HTMLButtonElement | null>;
 }) {
   const { asset: cardAsset } = resolveRecommended(release, selected.abi);
-  const versionMismatch =
-    release.github && release.gitee && release.github.version !== release.gitee.version;
 
   return (
     <DownloadModal
@@ -558,15 +562,7 @@ export function DownloadRouteDialog({
       subtitle={cardAsset?.name ?? selected.abi}
     >
       {(close) => (
-        <>
-          <DownloadRouteList release={release} abi={selected.abi} onNavigate={close} />
-          {versionMismatch && release.github && release.gitee && (
-            <p className="mt-3 rounded-xl bg-fd-muted/40 px-3.5 py-2.5 text-[0.72rem] leading-relaxed text-fd-muted-foreground">
-              Gitee 当前同步到 {versionLabel(release.gitee.version)}，GitHub 最新为{' '}
-              {versionLabel(release.github.version)}，想用最新版本请选 GitHub 线路。
-            </p>
-          )}
-        </>
+        <DownloadRouteList release={release} abi={selected.abi} onNavigate={close} />
       )}
     </DownloadModal>
   );

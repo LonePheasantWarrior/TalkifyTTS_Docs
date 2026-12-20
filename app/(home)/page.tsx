@@ -2,15 +2,10 @@ import Link from 'next/link';
 import { Shot } from '@/components/Shot';
 import { WaveBars } from '@/components/WaveBars';
 import { RoleDemo } from '@/components/RoleDemo';
-import { HomeDownloadButton } from '@/components/HomeDownloadButton';
+import { HomeDownloadButton, HomeVersion, HomePackage } from '@/components/HomeDownloadButton';
 import { siteUrl } from '@/lib/site';
 import { getReleaseSnapshot } from '@/lib/release';
-import {
-  formatBytes,
-  formatCount,
-  primaryChannel,
-  versionLabel,
-} from '@/lib/release-types';
+import { formatCount } from '@/lib/release-types';
 
 const providers = [
   { name: '微软 Azure', note: '43 音色 · 免 Key', tone: 'bg-sky-400', href: '/docs/providers/azure' },
@@ -62,14 +57,7 @@ function CheckIcon() {
 
 export default async function HomePage() {
   const release = await getReleaseSnapshot();
-  const primary = primaryChannel(release);
-  const version = versionLabel(primary?.version);
   const totalDownloads = formatCount(release.githubTotalDownloads);
-  const giteeVersion = versionLabel(release.gitee?.version);
-  const primaryDownload = primary
-    ? (primary.assets.find((asset) => asset.abi === 'arm64-v8a') ?? primary.assets[0])
-    : null;
-  const primaryDownloadSize = formatBytes(primaryDownload?.size);
   return (
     <div className="relative overflow-hidden">
       {/* ======================= Hero ======================= */}
@@ -86,7 +74,7 @@ export default async function HomePage() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-olive opacity-50 dark:bg-brand-lime" />
                 <span className="relative inline-flex size-2 rounded-full bg-brand-olive dark:bg-brand-lime" />
               </span>
-              {version ?? '最新版'} · Android 7.0+ · MIT 开源
+              <HomeVersion release={release} /> · Android 7.0+ · MIT 开源
             </div>
 
             <h1 className="mt-5 text-[clamp(1.95rem,10vw,2.3rem)] font-extrabold leading-[1.14] tracking-[-0.035em] text-fd-foreground sm:mt-6 sm:text-6xl sm:leading-[1.12]">
@@ -130,15 +118,7 @@ export default async function HomePage() {
             </div>
 
             <div className="mt-2.5 hidden flex-wrap items-center sm:flex gap-x-3 gap-y-1 text-[0.72rem] text-fd-muted-foreground sm:text-xs">
-              {primaryDownload && (
-                <span className="break-all font-mono font-semibold text-fd-foreground/75">
-                  {primaryDownload.name}
-                </span>
-              )}
-              {primaryDownloadSize && <span>{primaryDownloadSize}</span>}
-              {giteeVersion && giteeVersion !== version && (
-                <span>Gitee 国内镜像已同步 {giteeVersion}</span>
-              )}
+              <HomePackage release={release} />
               <Link
                 href="/docs/versions"
                 className="font-medium text-brand-olive underline decoration-dotted underline-offset-2 transition hover:decoration-solid dark:text-brand-lime"
@@ -167,8 +147,14 @@ export default async function HomePage() {
 
           {/* 手机与悬浮卡片 */}
           <div className="relative mx-auto w-full max-w-md animate-tf-fade-up [animation-delay:120ms]">
-            <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 size-[23rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-olive/30 dark:border-brand-lime/25" />
-            <div aria-hidden className="absolute left-1/2 top-1/2 -z-10 size-[27rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brand-olive/20 dark:border-brand-lime/15" />
+            <svg aria-hidden className="tf-voice" viewBox="0 0 800 420" fill="none" stroke="currentColor">
+              {Array.from({ length: 16 }, (_, i) => (
+                <path
+                  key={i}
+                  d={`M0 210 C120 ${240 - i * 8} 160 ${10 + i * 20} 260 210 S420 390 500 210 S640 ${30 + i * 30} 800 180`}
+                />
+              ))}
+            </svg>
 
             <div className="animate-tf-float">
               <Shot
@@ -400,9 +386,6 @@ export default async function HomePage() {
       {/* ======================= 沉浸式朗读交互演示 ======================= */}
       <section className="mx-auto w-full max-w-6xl px-5 pt-16 sm:px-8 sm:pt-28">
         <div className="relative overflow-hidden rounded-[2rem] tf-ink-panel p-5 ring-1 ring-white/5 sm:rounded-[2.5rem] sm:p-10 lg:p-14">
-          <div aria-hidden className="pointer-events-none absolute -left-24 top-1/3 size-96 rounded-full bg-brand-lime/25 blur-3xl animate-tf-blob" />
-          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-sky-400/20 blur-3xl animate-tf-blob [animation-delay:-5s]" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-28 right-1/4 size-80 rounded-full bg-amber-300/15 blur-3xl animate-tf-blob [animation-delay:-9s]" />
 
           <div className="relative grid items-center gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
             <div className="text-[hsl(64_28%_92%)]">
@@ -563,9 +546,6 @@ export default async function HomePage() {
       <section className="mx-auto w-full max-w-6xl px-5 pt-16 sm:px-8 sm:pt-28">
         <div className="tf-cta-grad relative overflow-hidden rounded-[2rem] border border-brand-olive/25 px-5 py-12 text-center sm:rounded-[2.5rem] sm:px-12 sm:py-20 dark:border-brand-lime/30">
           <div aria-hidden className="tf-dot-bg pointer-events-none absolute inset-0 opacity-40 dark:opacity-30" />
-          <div aria-hidden className="pointer-events-none absolute -right-12 -top-16 size-72 rounded-full bg-white/55 blur-3xl animate-tf-blob dark:bg-brand-lime/15" />
-          <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-10 size-64 rounded-full bg-emerald-200/60 blur-3xl animate-tf-blob [animation-delay:-6s] dark:bg-emerald-400/10" />
-          <div aria-hidden className="pointer-events-none absolute left-1/3 top-1/2 size-56 -translate-y-1/2 rounded-full bg-amber-100/50 blur-3xl animate-tf-blob [animation-delay:-10s] dark:bg-amber-300/5" />
 
           <div className="relative">
             <WaveBars count={9} className="mx-auto mb-6 h-10 justify-center text-brand-olive dark:text-brand-lime" barClassName="w-[4px]" />
@@ -587,7 +567,7 @@ export default async function HomePage() {
                 ariaLabel="打开下载引导，选择设备类型与下载线路"
                 className="inline-flex h-11 items-center gap-2 rounded-full border border-brand-ink/25 bg-white/50 px-5 text-sm font-bold text-brand-ink backdrop-blur transition hover:-translate-y-0.5 sm:h-12 sm:px-6 dark:border-white/20 dark:bg-white/5 dark:text-white"
               >
-                {version ? `下载 ${version}` : '下载最新版本'}
+                下载 <HomeVersion release={release} />
               </HomeDownloadButton>
             </div>
           </div>

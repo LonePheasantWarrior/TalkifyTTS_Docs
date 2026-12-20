@@ -1,6 +1,8 @@
 'use client';
 
-import { useMemo, useState, type ReactNode } from 'react';
+import { fetchReleases } from '@/lib/live-release';
+import { buildReleaseHistory, type GithubReleaseRaw } from '@/lib/release-data';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { giteeUrl, githubUrl } from '@/lib/shared';
 import {
@@ -321,7 +323,46 @@ function ReleaseCard({
   );
 }
 
-export function ReleaseHistoryClient({ history }: { history: ReleaseHistoryData }) {
+async function refreshHistory(initial: ReleaseHistoryData, signal: AbortSignal) {
+  const mirrors = new Map<string, Map<string, string>>();
+  for (const entry of initial.entries) {
+    const files = new Map<string, string>();
+    for (const asset of entry.assets) {
+      if (asset.giteeUrl) files.set(asset.name, asset.giteeUrl);
+    }
+    if (files.size) mirrors.set(entry.version, files);
+  }
+
+  const releases: GithubReleaseRaw[] = [];
+  for (let page = 1; page <= 10; page++) {
+    const response = await fetchReleases(`?per_page=100&page=${page}`, signal);
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error('Invalid release list');
+    releases.push(...data);
+    if (!response.headers.get('link')?.includes('rel="next"')) break;
+  }
+  return buildReleaseHistory(releases, mirrors);
+}
+
+export function ReleaseHistoryClient({ history: initial }: { history: ReleaseHistoryData }) {
+  const [history, setHistory] = useState(initial);
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10_000);
+    refreshHistory(initial, controller.signal)
+      .then((data) => {
+        if (!controller.signal.aborted && data.entries.length) setHistory(data);
+      })
+      .catch(() => {
+        // 保留静态列表，避免部分分页失败导致历史版本丢失。
+      })
+      .finally(() => clearTimeout(timer));
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [initial]);
+
   const [query, setQuery] = useState('');
   const [expanded, setExpanded] = useState(false);
   const { entries, totalDownloads, giteeMirroredVersions } = history;
@@ -353,7 +394,7 @@ export function ReleaseHistoryClient({ history }: { history: ReleaseHistoryData 
       <div className="not-prose tf-surface rounded-3xl p-6 text-center sm:p-10">
         <div className="text-base font-bold text-fd-foreground sm:text-lg">暂时无法获取历史版本列表</div>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-fd-muted-foreground">
-          站点构建时未能读取 GitHub Releases 接口。可以直接前往发布页查看全部版本、更新说明与安装包。
+          未能读取 GitHub Releases 接口。可以直接前往发布页查看全部版本、更新说明与安装包。
         </p>
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
           <a

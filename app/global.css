@@ -4,7 +4,7 @@
 
 /* ==========================================================================
    Talkify 设计系统 —— 暖米白底 + 青柠橄榄绿，与 App 的 Material 3 主题同源
-   背景采用柔和的云母晕染（mesh + 细颗粒），所有面板为半透明玻璃纸质感
+   背景采用随滚动变化的云母晕染，面板为半透明玻璃纸质感
    ========================================================================== */
 
 @theme {
@@ -24,8 +24,6 @@
   --animate-tf-marquee: tf-marquee 38s linear infinite;
   --animate-tf-fade-up: tf-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-tf-pulse-ring: tf-pulse-ring 3.2s ease-out infinite;
-  --animate-tf-blob: tf-blob 14s ease-in-out infinite;
-  --animate-tf-aurora: tf-aurora 16s ease-in-out infinite alternate;
 }
 
 :root {
@@ -118,13 +116,7 @@ body {
   color: hsl(64 30% 96%);
 }
 
-/* --------------------------------------------------------------------------
-   云母晕染背景 v2
-   - 静态底色一次光栅化：奶油白中心 + 四角高饱和色晕，不再复制整屏大图层
-   - 动态只留 5 片小块色片 + 1 道扫光，全部走 transform / opacity，由合成器
-     直接驱动，零 JS、零 filter blur
-   - 色彩集中在四周与页边，正文区域保持低对比，阅读不受干扰
-   -------------------------------------------------------------------------- */
+/* 云母底纹与两束斜向色带。渐变固定，只移动色带本身。 */
 .tf-ambient {
   position: fixed;
   inset: 0;
@@ -133,130 +125,101 @@ body {
   overflow: hidden;
   contain: layout paint;
   background:
-    radial-gradient(110% 70% at 50% -16%, hsl(72 100% 82% / 0.72) 0%, hsl(78 100% 87% / 0.34) 38%, transparent 68%),
-    radial-gradient(50% 40% at 100% 0%, hsl(30 100% 78% / 0.5), transparent 70%),
-    radial-gradient(52% 42% at 0% 100%, hsl(160 92% 72% / 0.46), transparent 70%),
-    radial-gradient(58% 46% at 100% 100%, hsl(198 100% 76% / 0.46), transparent 70%),
-    radial-gradient(36% 30% at 84% 82%, hsl(276 100% 86% / 0.3), transparent 72%),
-    linear-gradient(180deg, hsl(58 64% 96.5%) 0%, hsl(64 54% 96%) 52%, hsl(58 50% 97%) 100%);
+    radial-gradient(ellipse 55% 64% at 77% 23%, #ffbd704f, transparent 80%),
+    linear-gradient(122deg, #f1f9d8, #faf9ef 43%, #fff7eb 64%, #e1f7ed);
 }
 
 .dark .tf-ambient {
   background:
-    radial-gradient(110% 70% at 50% -16%, hsl(76 74% 24% / 0.9) 0%, hsl(80 68% 18% / 0.5) 40%, transparent 68%),
-    radial-gradient(52% 42% at 100% 0%, hsl(28 84% 26% / 0.62), transparent 68%),
-    radial-gradient(54% 44% at 0% 100%, hsl(160 68% 20% / 0.62), transparent 68%),
-    radial-gradient(60% 48% at 100% 100%, hsl(198 80% 24% / 0.6), transparent 68%),
-    radial-gradient(38% 32% at 84% 82%, hsl(270 62% 32% / 0.34), transparent 72%),
-    linear-gradient(180deg, hsl(84 22% 6%) 0%, hsl(82 20% 5.5%) 54%, hsl(86 22% 6.5%) 100%);
+    radial-gradient(ellipse 55% 64% at 77% 23%, #ff9d3126, transparent 80%),
+    linear-gradient(122deg, #192512, #10140e 43%, #18160f 64%, #0c2020);
 }
 
-/* 色片：独立小图层，只动 transform / opacity，全部启用合成器提升 */
-.tf-ambient__glow {
+.tf-ambient__lime,
+.tf-ambient__tide {
   position: absolute;
-  border-radius: 50%;
+  width: min(78vmax, 1120px);
+  height: min(44vmax, 640px);
+  translate: -50% -50%;
+}
+
+.tf-ambient__lime {
+  left: 17%;
+  top: 26%;
+  transform: rotate(-24deg);
+  background:
+    radial-gradient(ellipse 42% 47% at 62% 52%, #dafa52a6, transparent 90%),
+    radial-gradient(ellipse 38% 44% at 36% 45%, #5ee8a283, transparent 94%);
+}
+
+.tf-ambient__tide {
+  left: 83%;
+  top: 72%;
+  transform: rotate(-32deg);
+  background:
+    radial-gradient(ellipse 40% 49% at 38% 50%, #60efc588, transparent 93%),
+    radial-gradient(ellipse 36% 42% at 65% 55%, #64caff91, transparent 96%),
+    radial-gradient(ellipse 28% 28% at 72% 30%, #cd92ff70, transparent);
+}
+
+.dark .tf-ambient__lime,
+.dark .tf-ambient__tide {
+  opacity: 0.35;
+}
+
+/* 长文保留更多底色，避免色带经过正文时降低对比度。 */
+body:has(#nd-page) .tf-ambient {
+  opacity: 0.64;
+}
+
+.tf-ambient__light {
+  display: none;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tf-ambient__light {
+    display: block;
+    position: absolute;
+    width: clamp(320px, 38vw, 600px);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    opacity: 0;
+    background: radial-gradient(closest-side, #ffffffd9, #fff09f73 34%, #abf99847 57%, transparent);
+    transition: transform 240ms ease-out, opacity 320ms ease;
+  }
+
+  .dark .tf-ambient__light {
+    background: radial-gradient(closest-side, #e4ff982e, #74fbcc21 45%, transparent);
+  }
+}
+
+/* 手机背后的声纹向两侧展开。 */
+.tf-voice {
+  position: absolute;
+  z-index: -1;
   pointer-events: none;
-  will-change: transform, opacity;
-  transform: translate3d(0, 0, 0);
-}
-
-.tf-ambient__glow--lime {
-  top: -16vmax;
-  left: -13vmax;
-  width: 50vmax;
-  height: 42vmax;
-  background: radial-gradient(closest-side, hsl(74 100% 64% / 0.72) 0%, hsl(90 96% 68% / 0.4) 44%, transparent 74%);
-  animation: tf-glow-lime 16s ease-in-out -2s infinite;
-}
-
-.tf-ambient__glow--amber {
-  top: -13vmax;
-  right: -11vmax;
-  width: 46vmax;
-  height: 38vmax;
-  background: radial-gradient(closest-side, hsl(28 100% 68% / 0.62) 0%, hsl(348 100% 80% / 0.32) 46%, transparent 76%);
-  animation: tf-glow-amber 19s ease-in-out -6s infinite;
-}
-
-.tf-ambient__glow--mint {
-  bottom: -17vmax;
-  left: -15vmax;
-  width: 48vmax;
-  height: 40vmax;
-  background: radial-gradient(closest-side, hsl(158 94% 58% / 0.56) 0%, hsl(182 92% 66% / 0.32) 48%, transparent 76%);
-  animation: tf-glow-mint 21s ease-in-out -9s infinite;
-}
-
-.tf-ambient__glow--sky {
-  bottom: -18vmax;
-  right: -14vmax;
-  width: 50vmax;
-  height: 40vmax;
-  background: radial-gradient(closest-side, hsl(198 100% 62% / 0.56) 0%, hsl(232 100% 76% / 0.32) 48%, transparent 76%);
-  animation: tf-glow-sky 17s ease-in-out -4s infinite;
-}
-
-.tf-ambient__glow--pearl {
-  top: 32%;
-  right: 12%;
-  width: 30vmax;
-  height: 26vmax;
-  background: radial-gradient(closest-side, hsl(282 100% 82% / 0.42) 0%, hsl(322 100% 86% / 0.24) 46%, transparent 74%);
-  animation: tf-glow-pearl 11s ease-in-out -3s infinite;
-}
-
-.dark .tf-ambient__glow--lime {
-  background: radial-gradient(closest-side, hsl(74 86% 46% / 0.5) 0%, hsl(86 78% 50% / 0.24) 46%, transparent 76%);
-}
-
-.dark .tf-ambient__glow--amber {
-  background: radial-gradient(closest-side, hsl(30 94% 52% / 0.42) 0%, hsl(16 88% 56% / 0.2) 46%, transparent 76%);
-}
-
-.dark .tf-ambient__glow--mint {
-  background: radial-gradient(closest-side, hsl(158 86% 44% / 0.42) 0%, hsl(172 82% 50% / 0.2) 48%, transparent 76%);
-}
-
-.dark .tf-ambient__glow--sky {
-  background: radial-gradient(closest-side, hsl(198 94% 50% / 0.44) 0%, hsl(214 92% 58% / 0.2) 48%, transparent 76%);
-}
-
-.dark .tf-ambient__glow--pearl {
-  background: radial-gradient(closest-side, hsl(272 84% 64% / 0.34) 0%, hsl(318 80% 68% / 0.16) 46%, transparent 74%);
-}
-
-/* 扫光：一颗斜向的柔光团每 14s 自左向右掠过，像光打过云母片面 */
-.tf-ambient__sweep {
-  position: absolute;
+  width: 180%;
+  max-width: none;
+  left: -40%;
   top: 50%;
-  left: 0;
-  width: 56vmax;
-  height: 34vmax;
-  margin-top: -17vmax;
-  border-radius: 50%;
-  pointer-events: none;
-  will-change: transform, opacity;
-  opacity: 0;
-  background: radial-gradient(closest-side, hsl(0 0% 100% / 0.42) 0%, hsl(74 100% 88% / 0.26) 40%, hsl(196 100% 86% / 0.16) 62%, transparent 78%);
-  animation: tf-sweep 14s cubic-bezier(0.45, 0.05, 0.35, 1) infinite;
+  translate: 0 -50%;
+  color: var(--color-fd-primary);
+  opacity: 0.35;
+  mask-image: linear-gradient(90deg, transparent, black 28% 72%, transparent);
 }
 
-.dark .tf-ambient__sweep {
-  background: radial-gradient(closest-side, hsl(0 0% 100% / 0.16) 0%, hsl(74 86% 70% / 0.12) 42%, hsl(196 90% 70% / 0.08) 62%, transparent 78%);
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tf-voice {
+      animation: tf-voice-drift linear both;
+      animation-timeline: view();
+    }
+  }
 }
 
-/* 细颗粒纸感，避免大面积渐变出现色带（静态图层，无动画、无 will-change） */
-.tf-ambient__grain {
-  position: absolute;
-  inset: 0;
-  opacity: 0.055;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.dark .tf-ambient__grain {
-  opacity: 0.075;
-  mix-blend-mode: soft-light;
+@keyframes tf-voice-drift {
+  from { transform: translateY(12%) rotate(-9deg); }
+  to { transform: translateY(-12%) rotate(8deg); }
 }
 
 /* --------------------------------------------------------------------------
@@ -313,138 +276,6 @@ body {
   }
 }
 
-@keyframes tf-blob {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(30px, -24px) scale(1.08);
-  }
-  66% {
-    transform: translate(-20px, 18px) scale(0.95);
-  }
-}
-
-/* 色片沿各自的闭合路径缓慢游走并在中途缩放/轻转，回到起点无跳变；
-   寿命 11–21s 错峰，避免整页同频摆动显得呆板 */
-@keyframes tf-glow-lime {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-    opacity: 0.9;
-  }
-  34% {
-    transform: translate3d(8vmax, 2vmax, 0) scale(1.1) rotate(7deg);
-    opacity: 1;
-  }
-  68% {
-    transform: translate3d(-2vmax, 7vmax, 0) scale(0.96) rotate(-4deg);
-    opacity: 0.84;
-  }
-}
-
-@keyframes tf-glow-amber {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-    opacity: 0.88;
-  }
-  36% {
-    transform: translate3d(-8vmax, 4vmax, 0) scale(1.12) rotate(-6deg);
-    opacity: 1;
-  }
-  70% {
-    transform: translate3d(-3vmax, 9vmax, 0) scale(0.95) rotate(5deg);
-    opacity: 0.82;
-  }
-}
-
-@keyframes tf-glow-mint {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-    opacity: 0.86;
-  }
-  32% {
-    transform: translate3d(7vmax, -5vmax, 0) scale(1.1) rotate(6deg);
-    opacity: 0.98;
-  }
-  66% {
-    transform: translate3d(11vmax, -1vmax, 0) scale(0.94) rotate(-3deg);
-    opacity: 0.82;
-  }
-}
-
-@keyframes tf-glow-sky {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-    opacity: 0.86;
-  }
-  38% {
-    transform: translate3d(-8vmax, -4vmax, 0) scale(1.12) rotate(-6deg);
-    opacity: 1;
-  }
-  72% {
-    transform: translate3d(-2vmax, -9vmax, 0) scale(0.95) rotate(4deg);
-    opacity: 0.8;
-  }
-}
-
-@keyframes tf-glow-pearl {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(0.94) rotate(0deg);
-    opacity: 0.55;
-  }
-  30% {
-    transform: translate3d(-6vmax, -5vmax, 0) scale(1.08) rotate(10deg);
-    opacity: 0.95;
-  }
-  62% {
-    transform: translate3d(3vmax, -8vmax, 0) scale(1) rotate(-6deg);
-    opacity: 0.7;
-  }
-}
-
-@keyframes tf-sweep {
-  0% {
-    transform: translate3d(-70vmax, 0, 0) rotate(-14deg) scale(0.9);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.85;
-  }
-  62% {
-    transform: translate3d(120vmax, -6vmax, 0) rotate(-14deg) scale(1.12);
-    opacity: 0.85;
-  }
-  72%,
-  100% {
-    transform: translate3d(120vmax, -6vmax, 0) rotate(-14deg) scale(1.12);
-    opacity: 0;
-  }
-}
-
-@keyframes tf-aurora {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes tf-gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 100% 50%;
-  }
-}
-
 @keyframes tf-menu-in {
   from {
     opacity: 0;
@@ -492,7 +323,7 @@ body {
     linear-gradient(to bottom, color-mix(in srgb, var(--color-fd-primary) 18%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 78% 70% at 50% 22%, #000 32%, transparent 78%);
-  opacity: 0.65;
+  opacity: 0.32;
 }
 
 .tf-dot-bg {
@@ -514,6 +345,10 @@ body {
   );
   backdrop-filter: blur(26px) saturate(1.7);
   -webkit-backdrop-filter: blur(26px) saturate(1.7);
+}
+
+.tf-voice ~ .tf-glass-strong {
+  background-color: var(--tf-glass-strong);
 }
 
 .tf-lime-pill {
@@ -557,17 +392,14 @@ body {
   background-image: linear-gradient(90deg, hsl(68 78% 78%), hsl(150 70% 68%), hsl(68 72% 72%));
 }
 
-/* CTA 渐变带：缓慢流动的暖青柠—薄荷色带 */
+/* CTA 渐变带：暖青柠—薄荷色带 */
 .tf-cta-grad {
   background: linear-gradient(120deg, hsl(64 96% 84%), hsl(74 90% 70%), hsl(150 68% 70%), hsl(72 88% 76%));
-  background-size: 240% 240%;
-  animation: tf-gradient-shift 14s ease-in-out infinite alternate;
   box-shadow: inset 0 1px 0 hsla(0, 0%, 100%, 0.65), 0 34px 70px -36px hsl(76 62% 30% / 0.5);
 }
 
 .dark .tf-cta-grad {
   background: linear-gradient(120deg, hsl(88 44% 14%), hsl(84 50% 20%), hsl(162 44% 16%), hsl(80 46% 18%));
-  background-size: 240% 240%;
   box-shadow: inset 0 1px 0 hsla(68, 70%, 80%, 0.12), 0 34px 80px -40px hsla(0, 0%, 0%, 0.85);
 }
 
@@ -608,6 +440,14 @@ body {
   pointer-events: none;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-fd-primary) 45%, transparent), transparent);
   opacity: 0.55;
+  transform: scaleX(0.45);
+  transition: transform 350ms ease-out, opacity 250ms ease;
+}
+
+.tf-surface:focus-within::after,
+.tf-surface:hover::after {
+  transform: scaleX(1);
+  opacity: 1;
 }
 
 .dark .tf-surface::before {
@@ -1085,6 +925,26 @@ body {
   }
 }
 
+@media (hover: none), (max-width: 767px) {
+  .tf-surface {
+    background-color: color-mix(in srgb, var(--color-fd-card) 42%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .tf-glass,
+  .tf-glass-strong {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .animate-tf-float,
+  .tf-bar,
+  .animate-ping {
+    animation-iteration-count: 2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1093,13 +953,7 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .tf-ambient__glow,
-  .tf-ambient__sweep {
-    animation: none !important;
-  }
-  .tf-ambient__sweep {
-    display: none;
-  }
+  html { scroll-behavior: auto; }
 }
 
 /* 给触屏上的三个主题选项留出独立点按区域。 */
