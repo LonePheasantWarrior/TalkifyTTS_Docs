@@ -5,7 +5,7 @@ export const revalidate = false;
 export const dynamic = 'force-static';
 
 // 静态搜索模式：构建时把索引烘焙成 JSON，浏览器端本地检索。
-// 旧地址 /docs/features/local 只是指向新页的说明，不进入搜索索引。
+// 标记 noindex 的页面（如旧地址迁移说明页）不进入搜索索引。
 const { staticGET } = createFromSource(source, {
   buildIndex: async (page) => {
     const structuredData =
@@ -13,7 +13,7 @@ const { staticGET } = createFromSource(source, {
         ? await page.data.structuredData()
         : page.data.structuredData;
 
-    if (page.url === '/docs/features/local') {
+    if (page.data.noindex) {
       return {
         id: page.url,
         title: page.data.title,

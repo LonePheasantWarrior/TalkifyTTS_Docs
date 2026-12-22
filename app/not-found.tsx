@@ -1,6 +1,12 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+
+export const metadata: Metadata = {
+  title: '页面未找到',
+  robots: { index: false, follow: true },
+};
 
 const quickLinks = [
   { label: '下载与安装', href: '/docs/start/install' },

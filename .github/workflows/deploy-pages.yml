@@ -7,21 +7,38 @@ on:
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
+    inputs:
+      notify_only:
+        description: '仅补偿推送 SEO 变更（不重新构建部署）'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read
 
 concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  # 站长平台验证码（非机密，配置在仓库 Settings → Secrets and variables → Actions → Variables）
+  SEO_GOOGLE_SITE_VERIFICATION: ${{ vars.SEO_GOOGLE_SITE_VERIFICATION }}
+  SEO_BING_SITE_VERIFICATION: ${{ vars.SEO_BING_SITE_VERIFICATION }}
+  SEO_BAIDU_SITE_VERIFICATION: ${{ vars.SEO_BAIDU_SITE_VERIFICATION }}
+
 jobs:
   build:
+    if: ${{ !inputs.notify_only }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # sitemap lastmod 依赖完整 git 历史，浅克隆会导致日期不可信
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -36,12 +53,27 @@ jobs:
           # 仅用于提高 GitHub API 的速率上限，公开仓库读取不需要额外权限
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # 推送脚本离线测试 + 构建产物 SEO 校验测试（需要 out/）
+      - run: npm run test:seo
+
+      # SEO 产物门禁：路由 / sitemap / canonical / JSON-LD / 内链 / robots 校验失败会阻止发布
+      - run: npm run seo:verify
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
 
+      # 发布清单供 notify job 与后续跨运行恢复使用
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-manifest
+          path: .seo/manifest.json
+          retention-days: 90
+          include-hidden-files: true
+
   deploy:
     needs: build
+    if: ${{ !inputs.notify_only }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -49,3 +81,54 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  notify:
+    needs: [build, deploy]
+    if: ${{ always() && (inputs.notify_only || needs.deploy.result == 'success') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 获取本次构建的 SEO 清单
+        if: ${{ !inputs.notify_only }}
+        uses: actions/download-artifact@v4
+        with:
+          name: seo-manifest
+          path: .seo
+
+      - name: 获取最近一次已发布清单（仅补偿模式）
+        if: ${{ inputs.notify_only }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/gh-download-artifact.sh seo-manifest .seo
+
+      - name: 恢复 SEO 推送状态与待补偿项
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/gh-download-artifact.sh seo-state .seo-state
+
+      - name: 核验线上版本并推送 SEO 变更
+        env:
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+        run: >-
+          node scripts/seo-push.mjs
+          --manifest .seo/manifest.json
+          --state .seo-state/state.json
+          --state-out .seo-state-next/state.json
+
+      - name: 保存 SEO 推送状态
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-state
+          path: .seo-state-next/state.json
+          retention-days: 90
+          include-hidden-files: true
+          if-no-files-found: ignore

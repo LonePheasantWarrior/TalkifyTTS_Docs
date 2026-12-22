@@ -6,7 +6,10 @@
     "build": "next build",
     "dev": "next dev",
     "preview": "npx serve out",
-    "types:check": "next typegen && tsc --noEmit"
+    "types:check": "next typegen && tsc --noEmit",
+    "seo:verify": "node scripts/verify-seo.mjs",
+    "seo:push": "node scripts/seo-push.mjs",
+    "test:seo": "node --test scripts/seo-push.test.mjs scripts/verify-seo.test.mjs"
   },
   "dependencies": {
     "@fumadocs/language": "^0.2.22",
@@ -16,7 +19,8 @@
     "fumadocs-ui": "17.0.1",
     "next": "16.5.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
@@ -24,6 +28,8 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "fast-xml-parser": "5.12.1",
+    "node-html-parser": "9.0.22",
     "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"

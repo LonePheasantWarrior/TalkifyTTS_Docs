@@ -1,11 +1,15 @@
-import { source } from '@/lib/source';
+import { getPageBreadcrumbs, source } from '@/lib/source';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { ScrollProgress } from '@/components/ScrollProgress';
+import { JsonLd } from '@/components/JsonLd';
 import { getPageImageUrl } from '@/lib/shared';
+import { isShallowGitClone } from '@/lib/git';
+import { buildDocMetadata, toAbsoluteUrl } from '@/lib/seo';
+import { breadcrumbJsonLd, techArticleJsonLd } from '@/lib/structured-data';
 
 export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const params = await props.params;
@@ -14,9 +18,27 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   const { body: MDX, toc } = await page.data.load();
 
+  const lastModified = !isShallowGitClone() ? page.data.lastModified : undefined;
+  const image = toAbsoluteUrl(getPageImageUrl(page).url);
+  const indexable = !page.data.noindex;
+
+  const structuredData = indexable
+    ? [
+        techArticleJsonLd({
+          path: page.url,
+          title: page.data.title,
+          description: page.data.description,
+          image,
+          modified: lastModified,
+        }),
+        breadcrumbJsonLd(getPageBreadcrumbs(page.url)),
+      ]
+    : null;
+
   return (
     <>
       <ScrollProgress />
+      {structuredData && <JsonLd data={structuredData} />}
       <DocsPage toc={toc} full={page.data.full}>
         <div className="tf-page-accent" />
         <DocsTitle>{page.data.title}</DocsTitle>
@@ -43,24 +65,12 @@ export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>): P
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
-  const image = getPageImageUrl(page).url;
-
-  return {
+  return buildDocMetadata({
+    path: page.url,
     title: page.data.title,
     description: page.data.description,
-    alternates: { canonical: page.url },
-    openGraph: {
-      title: page.data.title,
-      description: page.data.description,
-      url: page.url,
-      type: 'article',
-      images: [{ url: image, width: 1200, height: 630, alt: page.data.title }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: page.data.title,
-      description: page.data.description,
-      images: [image],
-    },
-  };
+    image: getPageImageUrl(page).url,
+    noindex: page.data.noindex,
+    lastModified: !isShallowGitClone() ? page.data.lastModified : undefined,
+  });
 }

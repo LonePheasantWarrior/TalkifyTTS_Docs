@@ -37,3 +37,13 @@ pnpm-debug.log*
 .pnp.js
 .vercel
 .workbuddy/
+
+# SEO build artifacts (manifests / push state)
+/.seo/
+/.seo-state/
+/.seo-state-next/
+
+# SEO build artifacts (manifests / push state)
+/.seo/
+/.seo-state/
+/.seo-state-next/

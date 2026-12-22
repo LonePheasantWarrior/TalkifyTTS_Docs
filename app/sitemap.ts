@@ -1,29 +1,31 @@
 import type { MetadataRoute } from 'next';
 import { source } from '@/lib/source';
-
-const SITE_URL = 'https://talkify.private-cloud.site';
-
-// 旧地址 /docs/features/local 仅作跳转说明，不进入站点地图
-const EXCLUDED = new Set(['/docs/features/local']);
+import { isShallowGitClone } from '@/lib/git';
+import { pageUrl } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
+/**
+ * 站点地图由实际公开页面生成：
+ * - 首页 + 所有未标记 noindex 的文档页
+ * - URL 与 canonical 完全一致（带尾斜杠，避免 301）
+ * - lastmod 仅来自完整 git 历史的真实提交时间，浅克隆时省略
+ * - 不输出已被搜索引擎忽略的 priority / changefreq
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
+  const includeLastModified = !isShallowGitClone();
+
+  const home: MetadataRoute.Sitemap[number] = { url: pageUrl('/') };
+
   const docs = source
     .getPages()
-    .filter((page) => !EXCLUDED.has(page.url))
-    .map((page) => ({
-      url: `${SITE_URL}${page.url}`,
-      changeFrequency: 'weekly' as const,
-      priority: page.url === '/docs' ? 0.8 : 0.6,
-    }));
+    .filter((page) => !page.data.noindex)
+    .map((page) => {
+      const entry: MetadataRoute.Sitemap[number] = { url: pageUrl(page.url) };
+      const lastModified = page.data.lastModified;
+      if (includeLastModified && lastModified) entry.lastModified = lastModified;
+      return entry;
+    });
 
-  return [
-    {
-      url: `${SITE_URL}/`,
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    ...docs,
-  ];
+  return [home, ...docs];
 }

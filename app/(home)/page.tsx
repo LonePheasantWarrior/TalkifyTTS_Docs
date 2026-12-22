@@ -1,11 +1,17 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { Shot } from '@/components/Shot';
 import { WaveBars } from '@/components/WaveBars';
 import { RoleDemo } from '@/components/RoleDemo';
 import { HomeDownloadButton, HomeVersion, HomePackage } from '@/components/HomeDownloadButton';
+import { JsonLd } from '@/components/JsonLd';
 import { siteUrl } from '@/lib/site';
+import { buildHomeMetadata } from '@/lib/seo';
+import { softwareApplicationJsonLd, websiteJsonLd } from '@/lib/structured-data';
 import { getReleaseSnapshot } from '@/lib/release';
 import { formatCount } from '@/lib/release-types';
+
+export const metadata: Metadata = buildHomeMetadata();
 
 const providers = [
   { name: '微软 Azure', note: '43 音色 · 免 Key', tone: 'bg-sky-400', href: '/docs/providers/azure' },
@@ -60,6 +66,7 @@ export default async function HomePage() {
   const totalDownloads = formatCount(release.githubTotalDownloads);
   return (
     <div className="relative overflow-hidden">
+      <JsonLd data={[websiteJsonLd(), softwareApplicationJsonLd({ version })]} />
       {/* ======================= Hero ======================= */}
       <section className="relative isolate">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[820px] overflow-hidden">
