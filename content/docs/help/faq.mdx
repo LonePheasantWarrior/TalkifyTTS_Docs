@@ -1,16 +1,19 @@
 ---
 title: 常见问题
-description: 关于安装、配置、朗读与隐私的高频疑问。
+description: 关于安卓 TTS 引擎安装、配置、语音朗读与隐私的高频疑问。
 ---
 
 ## 安装与系统
 
 <Accordions>
+  <Accordion title="Talkify 是什么？支持苹果 iOS 吗？">
+    Talkify 是一款免费开源的安卓（Android）TTS 语音朗读引擎：它本身不是阅读器，而是给阅读软件提供声音的「系统语音引擎」，支持文字转语音、云端音色和本地离线朗读。目前仅支持安卓手机与平板（Android 7.0+），不支持 iOS。
+  </Accordion>
   <Accordion title="Talkify 收费吗？">
     Talkify 本身以 MIT 协议开源，免费使用。云端供应商由各自平台按量计费；Azure 免 Key 音色和本地离线模型不会产生 Talkify 侧的费用，本地模型零调用费。应用内没有广告，也不需要注册账号。
   </Accordion>
-  <Accordion title="支持哪些 Android 版本？">
-    Android 7.0（API 24）及以上。绝大多数手机选择 `arm64-v8a` 安装包；32 位旧机选 `armeabi-v7a`，模拟器选 `x86_64`，拿不准选 `universal`。详见[下载与安装](/docs/start/install)。
+  <Accordion title="支持哪些安卓（Android）版本？">
+    Android 7.0（API 24）及以上。绝大多数安卓手机选择 `arm64-v8a` 安装包；32 位旧机选 `armeabi-v7a`，模拟器选 `x86_64`，拿不准选 `universal`。详见[下载与安装](/docs/start/install)。
   </Accordion>
   <Accordion title="为什么系统里找不到 Talkify 这个朗读引擎？">
     打开 Talkify 完成首次引导后，进入系统设置 → 无障碍 / 辅助功能 → 文字转语音输出 → 首选引擎 → Talkify。部分品牌手机的菜单名称略有不同，可以搜索「文字转语音」。详见[首次启动与系统接入](/docs/start/setup)。
@@ -50,7 +53,7 @@ description: 关于安装、配置、朗读与隐私的高频疑问。
 
 <Accordions>
   <Accordion title="可以在任意 App 里使用吗？">
-    任何调用 Android 系统 TTS 的应用都可以，例如开源阅读（Legado）、Google Play 图书、浏览器朗读等。自带独立朗读引擎、不调用系统 TTS 的应用不受影响。
+    任何调用安卓（Android）系统 TTS 接口的应用都可以，例如开源阅读（Legado）、Google Play 图书、浏览器朗读等。自带独立朗读引擎、不调用系统 TTS 的应用不受影响。
   </Accordion>
   <Accordion title="语速和音调怎么调？">
     语速由阅读软件的系统 TTS 设置决定。Talkify 会把系统语速映射给支持的供应商；对于 Google Gemini、OpenAI，语速明显偏快或偏慢时应用会自动附加语速提示，不需要在风格指令里重复描述。音调同样来自系统 TTS 请求，目前 Azure、MiniMax、阿里云百炼与火山引擎会使用音调参数；其余供应商主要通过换音色来调整音高与质感。

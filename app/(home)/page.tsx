@@ -31,14 +31,14 @@ const steps = [
   {
     no: '01',
     title: '下载安装',
-    desc: '主流手机选 arm64-v8a，不确定选 universal。',
+    desc: '安卓手机主流选 arm64-v8a，不确定选 universal。',
     href: '/docs/start/install',
     cta: '选择安装包',
   },
   {
     no: '02',
     title: '设为默认引擎',
-    desc: '授权通知与后台运行，把 Talkify 设为系统朗读引擎。',
+    desc: '授权通知与后台运行，在安卓系统设置中把 Talkify 设为首选朗读引擎。',
     href: '/docs/start/setup',
     cta: '跟随首次引导',
   },
@@ -91,7 +91,7 @@ export default async function HomePage() {
             </h1>
 
             <p className="mt-5 max-w-xl text-[0.98rem] leading-[1.8] text-fd-muted-foreground sm:mt-6 sm:text-[1.05rem] sm:leading-relaxed">
-              把 Talkify 设为 Android 默认语音引擎，让支持系统朗读的阅读软件用上
+              Talkify 是免费开源的安卓（Android）TTS 语音朗读引擎。设为默认语音引擎后，让支持系统朗读的阅读软件用上
               <span className="font-semibold text-fd-foreground"> 10 家云端语音服务 </span>
               和本地离线音色。默认 Azure，联网就能听。
             </p>
@@ -166,7 +166,7 @@ export default async function HomePage() {
             <div className="animate-tf-float">
               <Shot
                 src="/screenshots/app/home.webp"
-                alt="Talkify 主界面"
+                alt="Talkify 安卓 TTS 朗读引擎主界面"
                 size="lg"
                 className="max-w-[280px] sm:max-w-[300px]"
               />
@@ -262,7 +262,7 @@ export default async function HomePage() {
             而是<span className="tf-underline-grad">声音引擎</span>
           </h2>
           <p className="mt-4 text-[0.95rem] leading-relaxed text-fd-muted-foreground sm:text-[1rem]">
-            照常用你喜欢的阅读软件，选择「系统 TTS」即可。仅支持自带声音的应用无法使用 Talkify。
+            安卓手机或平板无需换阅读器：照常用你喜欢的阅读软件，选择「系统 TTS」即可。仅支持自带声音的应用无法使用 Talkify。
           </p>
         </div>
 
@@ -475,7 +475,7 @@ export default async function HomePage() {
         <div className="tf-surface mt-10 grid items-center gap-8 rounded-[2rem] p-5 sm:mt-14 sm:gap-10 sm:rounded-[2.5rem] sm:p-10 lg:grid-cols-[0.95fr_1.05fr]">
           <Shot
             src="/screenshots/app/home.webp"
-            alt="Talkify 主界面：当前供应商、音色试听与默认音色"
+            alt="Talkify 安卓语音引擎主界面：当前供应商、音色试听与默认音色"
             caption="主界面：切换供应商、输入文本、挑选默认音色即可试听"
             className="relative max-w-[230px] sm:max-w-[250px]"
           />
@@ -560,7 +560,7 @@ export default async function HomePage() {
               把下一本书，交给更好听的声音
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-[0.93rem] leading-relaxed text-brand-ink/70 sm:text-[0.97rem] dark:text-white/65">
-              从下载安装到沉浸式朗读，用户手册把每一步都写清楚了。
+              从安卓 APK 下载安装、文字转语音引擎设置到沉浸式朗读，用户手册把每一步都写清楚了。
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
               <Link
