@@ -9,7 +9,7 @@ import { siteUrl } from '@/lib/site';
 import { buildHomeMetadata } from '@/lib/seo';
 import { softwareApplicationJsonLd, websiteJsonLd } from '@/lib/structured-data';
 import { getReleaseSnapshot } from '@/lib/release';
-import { formatCount } from '@/lib/release-types';
+import { formatCount, primaryChannel, versionLabel } from '@/lib/release-types';
 
 export const metadata: Metadata = buildHomeMetadata();
 
@@ -63,6 +63,7 @@ function CheckIcon() {
 
 export default async function HomePage() {
   const release = await getReleaseSnapshot();
+  const version = versionLabel(primaryChannel(release)?.version);
   const totalDownloads = formatCount(release.githubTotalDownloads);
   return (
     <div className="relative overflow-hidden">
