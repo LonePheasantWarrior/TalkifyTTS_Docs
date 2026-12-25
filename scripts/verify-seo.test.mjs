@@ -23,19 +23,22 @@ function createFixture() {
   return dir;
 }
 
-function runVerify(dir) {
+// 默认继承当前环境（与生成 out/ 的 npm run build 一致）；
+// 仅在测试显式传入 overrides 时覆盖或清除指定验证码变量。
+function runVerify(dir, overrides = {}) {
   const env = { ...process.env };
-  delete env.SEO_GOOGLE_SITE_VERIFICATION;
-  delete env.SEO_BING_SITE_VERIFICATION;
-  delete env.SEO_BAIDU_SITE_VERIFICATION;
+  for (const [key, value] of Object.entries(overrides)) {
+    if (value === undefined) delete env[key];
+    else env[key] = value;
+  }
   return spawnSync(process.execPath, [scriptPath], { cwd: dir, encoding: 'utf8', env });
 }
 
-function withMutation(mutate) {
+function withMutation(mutate, overrides) {
   const dir = createFixture();
   try {
     mutate(dir);
-    return runVerify(dir);
+    return runVerify(dir, overrides);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -124,12 +127,33 @@ test('站内死链：校验失败', () => {
 });
 
 test('未配置验证码却输出验证标签：校验失败', () => {
-  const result = withMutation((dir) => {
-    editFile(dir, 'out/index.html', (html) =>
-      html.replace('</head>', '<meta name="google-site-verification" content="fake-value"/></head>'),
-    );
-  });
+  const result = withMutation(
+    (dir) => {
+      editFile(dir, 'out/index.html', (html) =>
+        html.replace('</head>', '<meta name="google-site-verification" content="fake-value"/></head>'),
+      );
+    },
+    { SEO_GOOGLE_SITE_VERIFICATION: undefined },
+  );
   assertFailed(result, /未配置 google-site-verification/);
+});
+
+test('已配置验证码但首页缺少或写错标签：校验失败', () => {
+  const overrides = { SEO_BAIDU_SITE_VERIFICATION: 'expected-baidu-code' };
+  const missing = withMutation((dir) => {
+    const file = path.join(dir, 'out/index.html');
+    fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/<meta name="baidu-site-verification"[^>]*\/?>/g, ''));
+  }, overrides);
+  assertFailed(missing, /已配置 baidu-site-verification/);
+
+  const wrong = withMutation((dir) => {
+    editFile(dir, 'out/index.html', (html) =>
+      html.includes('name="baidu-site-verification"')
+        ? html.replace(/(<meta name="baidu-site-verification" content=")[^"]*(")/, '$1wrong-code$2')
+        : html.replace('</head>', '<meta name="baidu-site-verification" content="wrong-code"/></head>'),
+    );
+  }, overrides);
+  assertFailed(wrong, /已配置 baidu-site-verification/);
 });
 
 test('JSON-LD 非法：校验失败', () => {
