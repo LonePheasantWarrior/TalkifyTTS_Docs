@@ -12,10 +12,31 @@ export const SITE_URL = seoConfig.siteUrl.replace(/\/+$/, '');
 export const SITE_HOST = new URL(SITE_URL).host;
 
 export const SITE_NAME = 'Talkify';
+/** 站点名称：用于文档页标题后缀与 og:site_name，保持简短稳定 */
 export const SITE_TITLE = 'Talkify 用户手册';
 export const SITE_TAGLINE = '把大模型声音装进你的阅读软件';
+
+/**
+ * 核心主题关键词：覆盖「安卓 / Android / TTS / 朗读」。
+ * 不输出到 meta keywords（主流搜索引擎已忽略该标签），
+ * 而是自然融入首页 title、meta description 与 Schema.org JSON-LD 的 keywords 字段。
+ */
+export const SITE_KEYWORDS = [
+  '安卓TTS',
+  '安卓朗读',
+  'Android TTS',
+  'TTS引擎',
+  '文字转语音',
+  '语音朗读',
+  '离线朗读',
+  '语音合成',
+  '阅读软件朗读',
+];
+
+/** 首页专用 <title>：直接覆盖模板，避免站点级 template 再追加后缀导致重复啰嗦 */
+export const HOME_META_TITLE = 'Talkify：安卓（Android）TTS 朗读引擎与用户手册';
 export const SITE_DESCRIPTION =
-  'Talkify 是一款 Android 系统级 TTS 引擎：接入 10 家云端语音服务与本地离线音色，支持沉浸式分角色朗读。这里是完整、简洁、图文并茂的用户手册。';
+  'Talkify 是免费开源的安卓（Android）TTS 语音朗读引擎，支持文字转语音、本地离线模型与 10 家云端音色，可设为系统引擎配合各类阅读软件进行分角色朗读。';
 
 /** IndexNow 验证密钥（公开信息，同步发布于 /<key>.txt） */
 export const INDEXNOW_KEY = seoConfig.indexNowKey;
@@ -144,23 +165,25 @@ export function buildRootMetadata(): Metadata {
   };
 }
 
-/** 首页 Metadata：显式声明 canonical、og:url 与分享预览图 */
+/** 首页 Metadata：定制关键词友好的 title/description，显式声明 canonical、og:url 与分享预览图 */
 export function buildHomeMetadata(): Metadata {
   const url = pageUrl('/');
   return {
+    title: { absolute: HOME_META_TITLE },
+    description: SITE_DESCRIPTION,
     alternates: { canonical: url },
     openGraph: {
       type: 'website',
       locale: 'zh_CN',
       siteName: SITE_TITLE,
-      title: SITE_TITLE,
+      title: HOME_META_TITLE,
       description: SITE_DESCRIPTION,
       url,
       images: [HOME_OG_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
-      title: SITE_TITLE,
+      title: HOME_META_TITLE,
       description: SITE_DESCRIPTION,
       images: [HOME_OG_IMAGE.url],
     },

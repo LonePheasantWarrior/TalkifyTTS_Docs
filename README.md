@@ -86,7 +86,12 @@ NEXT_PUBLIC_BASE_PATH=/TalkifyTTS npm run build
 ### 已实现能力
 
 - **统一 URL**：所有 canonical、sitemap、Open Graph url、JSON-LD 与内链都由 `lib/seo.ts` 的 `pageUrl()` 生成；页面地址统一带尾斜杠（与 `next.config.mjs` 的 `trailingSlash: true` 一致），避免 sitemap 中的地址 301 跳转。
-- **页面级 Metadata**：`app/layout.tsx` 输出站点级默认值，文档页通过 `buildDocMetadata()` 覆写独立标题、描述、self-referencing canonical、完整 Open Graph（含 `og:site_name` / `og:locale`）与 Twitter Card；`<html lang="zh-CN">`。不使用 meta keywords。
+- **页面级 Metadata**：`app/layout.tsx` 输出站点级默认值，文档页通过 `buildDocMetadata()` 覆写独立标题、描述、self-referencing canonical、完整 Open Graph（含 `og:site_name` / `og:locale`）与 Twitter Card；`<html lang="zh-CN">`。
+- **关键词策略（不用 meta keywords）**：Google/Bing 已明确忽略 `<meta name="keywords">`（门禁会拦截它）。核心主题词「安卓 / Android / TTS / 朗读 / 文字转语音 / 离线朗读」通过以下元数据传递，不改动页面可见正文：
+  - 首页 `<title>`：`HOME_META_TITLE`（`Talkify：安卓（Android）TTS 朗读引擎与用户手册`），文档页仍用简短的 `SITE_TITLE` 后缀；
+  - 首页 `meta description` / `og:description` / `twitter:description`：`SITE_DESCRIPTION` 自然包含四个核心词；
+  - Schema.org JSON-LD：`WebSite` 与 `SoftwareApplication` 的 `keywords` 字段（`SITE_KEYWORDS`），`SoftwareApplication` 的 `alternateName` 补充「Talkify 安卓TTS / 安卓朗读」。
+  - 门禁会强制检查首页 `<title>`、`description` 与 JSON-LD `keywords` 覆盖核心词。注意：元数据主要解决“相关性匹配与摘要展示”，能否排进前列仍取决于站点权重与外链。
 - **文档摘要必填**：`lib/source.ts` 在 Fumadocs schema 上强制 `description` 非空，漏写会让构建直接失败。
 - **索引控制**：文档 frontmatter 支持 `noindex: true`（例如已迁移的旧地址 `content/docs/features/local.mdx`）：页面保留可访问、输出 `robots noindex, follow`、不进入 sitemap、不进入站内搜索、不输出结构化数据。404 页同样 `noindex` 且无 canonical。
 - **Sitemap**：由首页 + 全部未 `noindex` 文档自动生成，URL 与 canonical 一一对应；`lastmod` 来自 Fumadocs 的 git 历史（CI 使用 `fetch-depth: 0`），浅克隆或无 git 时省略，不使用构建时间；不输出 `priority` / `changefreq`。
@@ -152,7 +157,7 @@ npm run seo:push -- --manifest .seo/manifest.json --state .seo-state/state.json 
 - 每篇文档 frontmatter 必须有 `title` 和独立、有信息量的 `description`（不能所有页面共用同一句兜底文案）。
 - 已迁移的旧地址页面保留路径并加 `noindex: true`；不要把整站或布局改为 `noindex`。
 - 不要手工编辑 `sitemap.xml` / `robots.txt` / canonical / JSON-LD，它们由代码生成并被门禁校验。
-- 不新增 meta keywords、隐藏文本或批量低质页面；内链使用相对文档路径或站内绝对路径。
+- 不新增 meta keywords、隐藏文本或批量低质页面（关键词统一维护在 `lib/seo.ts` 的 `SITE_KEYWORDS` / `HOME_META_TITLE` / `SITE_DESCRIPTION` 与 JSON-LD 中）；内链使用相对文档路径或站内绝对路径。
 - 首页/版本页会在定时重建时随最新 Release 更新内容指纹，从而触发 IndexNow 对变化页面的推送，这属于预期行为。
 
 ### 故障排查

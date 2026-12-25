@@ -140,3 +140,39 @@ test('JSON-LD 非法：校验失败', () => {
   });
   assertFailed(result, /JSON-LD 无法解析/);
 });
+
+test('首页 title 丢失核心关键词「安卓」：校验失败', () => {
+  const result = withMutation((dir) => {
+    editFile(dir, 'out/index.html', (html) =>
+      html.replace(/(<title>[^<]*?)安卓([^<]*?<\/title>)/, '$1Android$2'),
+    );
+  });
+  assertFailed(result, /首页标题应为|<title> 缺少核心关键词/);
+});
+
+test('首页 meta description 丢失核心关键词：校验失败', () => {
+  const result = withMutation((dir) => {
+    editFile(dir, 'out/index.html', (html) =>
+      html.replace(/(<meta name="description" content="[^"]*?)安卓([^"]*")/, '$1Android$2'),
+    );
+  });
+  assertFailed(result, /meta description 缺少核心关键词/);
+});
+
+test('首页 JSON-LD 缺少 keywords：校验失败', () => {
+  const result = withMutation((dir) => {
+    editFile(dir, 'out/index.html', (html) =>
+      html.replace(/"keywords":"安卓TTS[^"]*"/, '"keywords":"无关词"'),
+    );
+  });
+  assertFailed(result, /JSON-LD keywords 缺少核心关键词/);
+});
+
+test('输出 meta keywords：校验失败', () => {
+  const result = withMutation((dir) => {
+    editFile(dir, 'out/index.html', (html) =>
+      html.replace('</head>', '<meta name="keywords" content="安卓,TTS"/></head>'),
+    );
+  });
+  assertFailed(result, /不应输出 meta keywords/);
+});

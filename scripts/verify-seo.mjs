@@ -24,6 +24,8 @@ const CONTENT_DIR = path.join(ROOT, 'content', 'docs');
 const REPORT_DIR = path.join(ROOT, '.seo');
 
 const SITE_TITLE = 'Talkify 用户手册';
+const HOME_META_TITLE = 'Talkify：安卓（Android）TTS 朗读引擎与用户手册';
+const HOME_CORE_TERMS = ['安卓', 'Android', 'TTS', '朗读'];
 const SITE_URL = JSON.parse(fs.readFileSync(path.join(ROOT, 'seo.config.json'), 'utf8')).siteUrl.replace(/\/+$/, '');
 const SITE_HOST = new URL(SITE_URL).host;
 const INDEXNOW_KEY = JSON.parse(fs.readFileSync(path.join(ROOT, 'seo.config.json'), 'utf8')).indexNowKey;
@@ -246,7 +248,10 @@ for (const [route, expected] of expectedPages) {
   if (expected.kind === 'docs') {
     check(title === `${expected.title} · ${SITE_TITLE}`, `${label} <title> 应为「${expected.title} · ${SITE_TITLE}」，实际为「${title}」`);
   } else {
-    check(title.includes('Talkify') && title.includes('用户手册'), `${label} 首页标题应包含品牌与用途，实际为「${title}」`);
+    check(title === HOME_META_TITLE, `${label} 首页标题应为「${HOME_META_TITLE}」，实际为「${title}」`);
+    for (const term of HOME_CORE_TERMS) {
+      check(title.includes(term), `${label} 首页 <title> 缺少核心关键词「${term}」`);
+    }
   }
 
   const metas = new Map();
@@ -265,6 +270,10 @@ for (const [route, expected] of expectedPages) {
   check(descList.length === 1 && description.length >= 8, `${label} 缺少唯一的 meta description`);
   if (expected.kind === 'docs') {
     check(description === expected.description, `${label} meta description 应与 frontmatter 一致`);
+  } else {
+    for (const term of HOME_CORE_TERMS) {
+      check(description.includes(term), `${label} 首页 meta description 缺少核心关键词「${term}」`);
+    }
   }
   if (!metas.has('keywords')) {
     // 符合预期：不使用 meta keywords
@@ -335,6 +344,13 @@ for (const [route, expected] of expectedPages) {
   if (expected.kind === 'home') {
     check(ldTypes.includes('WebSite'), '首页缺少 WebSite JSON-LD');
     check(ldTypes.includes('SoftwareApplication'), '首页缺少 SoftwareApplication JSON-LD');
+    for (const type of ['WebSite', 'SoftwareApplication']) {
+      const node = ldItems.find((item) => item['@type'] === type);
+      const keywords = typeof node?.keywords === 'string' ? node.keywords : '';
+      for (const term of HOME_CORE_TERMS) {
+        check(keywords.includes(term), `首页 ${type} JSON-LD keywords 缺少核心关键词「${term}」`);
+      }
+    }
   }
   if (expected.kind === 'docs' && expected.indexable) {
     check(ldTypes.includes('TechArticle'), `${label} 缺少 TechArticle JSON-LD`);
